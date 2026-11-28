@@ -2284,8 +2284,8 @@
    "intent": "informational",
    "difficulty": "medium",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "what-is-a-funding-signal-in-sales",
    "monthly_volume": null,
    "section": "learn"
   },
