@@ -60,4 +60,12 @@
   one; (3) a one-line confirmation of which raise-related keywords ("raised", "Series A", "funding round",
   "excited to announce") an agent can monitor would let the "How to use this week" step name them; (4) allow
   intentsly.com under Settings > Capabilities so runs can verify the live page and sitemap directly.
-- Push: see the commit for this run; live check recorded below after the push.
+- Push: the checkout was again a detached HEAD at origin/main, so the commit went up with `git push origin HEAD:main`
+  (fc4b28f..77d8715, 19:29 UTC, fast-forward) and local `main` was moved to it. Nothing rebased or forced. Only
+  the five files under content-machine/ (brief, published page, keywords.json, log.jsonl, last-run.md) changed.
+- Live check (19:34 to 19:39 UTC, 4 to 10 minutes after the push): not possible from this run, as on the previous
+  runs. The web-fetch permission prompt for intentsly.com/sitemap.xml and the page URL was not answered (unattended
+  run) and a site: search does not list the page yet (expected minutes after publish). The database row is
+  published and the push to main is what triggers the redeploy, so the page should be live and in the sitemap, but
+  that is unverified from here. Alex or the next run should open
+  https://intentsly.com/learn/what-is-a-funding-signal-in-sales and https://intentsly.com/sitemap.xml to confirm.
