@@ -42,7 +42,16 @@
   meetings a week, around 1,000 leads a month per agent. Brief at blog/briefs/get-clients-as-a-linkedin-ghostwriter.md.
 - Queue: solutions keywords now 35 published, 11 queued, 3 blocked. Next: how to find clients as a fractional cro.
   No new keywords added (more than 5 queued).
-- Live check: recorded in the run report after the post-push wait (see the scheduled task's report).
+- Push: 275d6b7 to main (d703a1d..275d6b7, 13:54 UTC, fast-forward from the local `main` branch). Only the five
+  files under content-machine/ (brief, published page, keywords.json, log.jsonl, last-run.md) changed.
+- Live check (13:58 to 14:02 UTC, 4 to 8 minutes after the push): not possible from this run, as on the previous
+  runs. The web-fetch permission prompt for intentsly.com/sitemap.xml and the page URL was not answered (unattended
+  run), curl to intentsly.com is refused by the session proxy (CONNECT 403), and the repository has no GitHub
+  Actions runs to read a deploy status from. The database row is published and the push to main is what triggers
+  the redeploy, so the page should be live and in the sitemap, but that is unverified from here. Alex or the next
+  run should open https://intentsly.com/solutions/get-clients-as-a-linkedin-ghostwriter and
+  https://intentsly.com/sitemap.xml to confirm, or allow intentsly.com for web fetch in the task's settings so
+  runs can verify directly.
 
 ## For the founder
 - proof.md: the rows for "21% reply rate", "2 to 4 meetings", "around 1,000 leads a month per agent", the
