@@ -40,7 +40,12 @@
   Intentsly facts: the 14-demo story only; no price, no reply-rate figure.
 - Keywords: 10 `learn` keywords remain queued after this run (next: what is a prospect list in sales), so no new
   keywords were added.
-- Live check: see the run report (sitemap and page fetched about 4 minutes after the push).
+- Live check (19:33 UTC, 4 minutes after the 19:29:20 UTC push): NOT CONFIRMED from this session. The web-fetch
+  agent could not open https://intentsly.com/sitemap.xml or the page URL (fetch permission for intentsly.com
+  was requested and nobody was there to answer it), curl from the sandbox cannot reach intentsly.com, and the
+  repository has no GitHub Actions workflow to read a deploy status from. The database row is published
+  (status = published, 19:28:36 UTC) and the commit is on origin/main at b3e740c, which is what previous runs
+  needed for the page to go live; the founder should open the URL once to confirm.
 - For the founder: (1) the three drafts in blog/drafts/ stay blocked until the one-character `kw_in` fix in
   scripts/blog_gate.py is made by hand (rstrip("s") strips the s from "business" and "process"); (2) a sentence or
   two on how the 14 demos were qualified (who the founders were, company size, what they replied) would let the
