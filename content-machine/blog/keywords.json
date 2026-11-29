@@ -2248,8 +2248,8 @@
    "intent": "informational",
    "difficulty": "medium",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "what-is-a-decision-maker-in-b2b-sales",
    "monthly_volume": null,
    "section": "learn"
   },

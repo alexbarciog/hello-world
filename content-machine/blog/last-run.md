@@ -1,66 +1,49 @@
-# Last run: 2026-11-29 (solutions task; fired about 13:30 UTC, 15:30 Bucharest)
+# Last run: 2026-11-29 (learn task; fired about 19:10 UTC, 21:10 Bucharest)
 
-- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world; `add_repo` is not exposed as a
-  tool in this session, so the existing clone was used. The checkout was a detached HEAD at origin/main d703a1d;
-  switched to the local `main` branch and fast-forwarded it to origin/main before working (working tree was
-  clean). `git push --dry-run` succeeded. Supabase: the lowercase "supabase" connector failed with a proxy tunnel
-  error at session start; the "Supabase" connector connected and was used. Web search worked; pages were opened
-  through the web-fetch agent (no direct WebFetch tool). Two LinkedIn pages (about.linkedin.com,
-  news.linkedin.com) could not be opened (permission request unanswered), so no LinkedIn member statistic is used.
-  Before this run: 1 page published today (none before this run on 29 Nov) and 17 in the last 7 days; daily cap 7
-  and weekly cap 45 not reached.
+- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world on local `main`; `add_repo` is not
+  exposed as a tool in this session, so the existing clone was used and `git pull origin main` reported up to
+  date at 9a4bb7f. Supabase: the lowercase "supabase" connector failed with a proxy tunnel error at session
+  start; the "Supabase" connector connected and was used. Web search worked; pages were opened through the
+  web-fetch agent (no direct WebFetch tool). The Gartner "B2B buying journey" page returned a client error, so
+  the "6 to 10 decision makers" figure that the ranking pages attribute to Gartner is not used.
+  Before this run: 2 pages published on 29 Nov and 17 in the last 7 days; daily cap 7 and weekly cap 45 not
+  reached.
 - Drafts in progress: the three drafts in `blog/drafts/` still carry a `blocked:` line (two solutions pages and
   the startups outbound guide, all for the `kw_in` trailing-s gate bug on "business" and "process"), so none was
-  resumed. The one-character fix in scripts/blog_gate.py is outside what this task may edit.
-- Keyword (published): how to get clients as a linkedin ghostwriter (solutions, find-customers cluster, landing,
-  commercial, priority 3, difficulty low). First keyword tried. blog_gate.py failed once (meta_description 163
-  chars, opening paragraph 99 words, and "21%" flagged because the proof.md row's status cell reads "verified: say
-  ..." rather than exactly "verified", so the gate does not count it; the 21% sentence was removed rather than
-  worked around) and passed on the second run; blog_cloud.py sql printed "ready": true on its first and only run,
-  no warnings.
-  "How to Get Clients as a LinkedIn Ghostwriter: 7 Hiring Moments"
-  https://intentsly.com/solutions/get-clients-as-a-linkedin-ghostwriter
-  Title similarity against the closest published title (B2B copywriter solutions page) is 0.695 (limit 0.75); the
-  first candidate "... 7 Signals" scored 0.757 and was dropped.
-- Database: one upsert, the generated blog/out/get-clients-as-a-linkedin-ghostwriter.sql (24,051 bytes, md5
-  7125e4a71fe211c89598cafb5e1972d3), pasted whole into the Supabase connector. Returned slug
-  get-clients-as-a-linkedin-ghostwriter, status = published, published_at 2026-11-29 13:53:34 UTC. No other writes.
-- Gate: 2,809 words by the gate's count including table cells (sibling solutions pages: B2B copywriter 3,018,
-  social media marketing agency 2,652), 7 H2, 6 FAQ, 8 internal links, 8 external links, one stats strip (3
-  sourced numbers), EXAMPLE and WARNING callouts, one message card, two tables (seven signals; by-hand vs
-  Intentsly feature), one six-step list.
-- Angle: page one is Column (agency + course), Write With AI (Nicolas Cole, paywalled prompts), ClickUp (product
-  page), Copyblogger, Postiv (tool vendor), Skill Arbitrage (course vendor) and Column's pricing page. All say
-  pick a niche, post daily, comment on founders' posts, offer a free sample; none gives a LinkedIn search, a
-  per-moment message or a sourced number. This page names seven LinkedIn moments that show an executive is about
-  to hire a ghostwriter (recommendation request, "I should post more" confession, burst-then-silence, funding
-  post, new marketing lead, executive-comms job post, engagement with ghostwriting creators), the Posts-tab
-  search string and message for each, a 45-minute-a-day week-one plan, and honest alternatives. Outside numbers
-  come only from pages opened today: Entrepreneur (Brandi Dunham: 20 messages, 6 replies, 2 clients, $300 to
-  $9,000-12,000 a month), Skill Arbitrage and Column rate ranges (labelled vendor estimates), Edelman-LinkedIn
-  2024 report (3,500 decision-makers, 73%, 54%). Intentsly numbers: 14 demos in 14 days, 4x reply rate, 2 to 4
-  meetings a week, around 1,000 leads a month per agent. Brief at blog/briefs/get-clients-as-a-linkedin-ghostwriter.md.
-- Queue: solutions keywords now 35 published, 11 queued, 3 blocked. Next: how to find clients as a fractional cro.
-  No new keywords added (more than 5 queued).
-- Push: 275d6b7 to main (d703a1d..275d6b7, 13:54 UTC, fast-forward from the local `main` branch). Only the five
-  files under content-machine/ (brief, published page, keywords.json, log.jsonl, last-run.md) changed.
-- Live check (13:58 to 14:02 UTC, 4 to 8 minutes after the push): not possible from this run, as on the previous
-  runs. The web-fetch permission prompt for intentsly.com/sitemap.xml and the page URL was not answered (unattended
-  run), curl to intentsly.com is refused by the session proxy (CONNECT 403), and the repository has no GitHub
-  Actions runs to read a deploy status from. The database row is published and the push to main is what triggers
-  the redeploy, so the page should be live and in the sitemap, but that is unverified from here. Alex or the next
-  run should open https://intentsly.com/solutions/get-clients-as-a-linkedin-ghostwriter and
-  https://intentsly.com/sitemap.xml to confirm, or allow intentsly.com for web fetch in the task's settings so
-  runs can verify directly.
-
-## For the founder
-- proof.md: the rows for "21% reply rate", "2 to 4 meetings", "around 1,000 leads a month per agent", the
-  2-account/30-message limits and the GrowthLab quote have a status cell of "verified: <phrasing note>" instead
-  of exactly "verified", so the gate does not whitelist their numbers; the 21% figure cannot be used in any page
-  until the status cell is exactly "verified" (move the phrasing note into the Claim or Source column).
-- scripts/blog_gate.py kw_in strips every trailing "s" (w.rstrip("s")); any keyword containing "business",
-  "process", "analysis" etc. cannot pass. Three complete drafts are waiting on that one-character fix.
-- A real ghostwriter or agency-owner customer story (even one sentence approved for quoting) would let the
-  "What this looks like in practice" section speak to this audience directly instead of borrowing our own launch.
-- Product: confirm whether keyword post monitoring supports quoted multi-word phrases (e.g. "post more"), so the
-  feature table can be more specific.
+  resumed.
+- Keyword (published): what is a decision maker in b2b sales (learn, fundamentals cluster, lesson, informational,
+  priority 3, difficulty medium). First keyword tried. blog_gate.py failed once (meta_description 165 chars,
+  opening paragraph 100 words) and passed on the second run; blog_cloud.py sql printed "ready": true on its first
+  and only run, no warnings.
+  "What Is a Decision Maker in B2B Sales? Who Really Says Yes"
+  https://intentsly.com/learn/what-is-a-decision-maker-in-b2b-sales
+  Title similarity against the closest published title (buying committee lesson) is 0.584 (limit 0.75); the
+  first candidate "... Definition and Test" scored 0.746 against the champion lesson and was dropped.
+- Database: one upsert, the generated blog/out/what-is-a-decision-maker-in-b2b-sales.sql (19,364 bytes, md5
+  dce5fbc427925e9f6a45410b6bc5d544), pasted whole into the Supabase connector. Returned slug
+  what-is-a-decision-maker-in-b2b-sales, status = published, published_at 2026-11-29 19:28:36 UTC. No other
+  writes.
+- Gate: 2,329 words by the gate's count including table cells (sibling lessons: buying committee 2,359, champion
+  2,383), 9 H2, 6 FAQ (57 to 70 words each), 8 internal links (/learn, three lessons, one guide,
+  /features/linkedin-signals, /signal-playbook), 3 external links, NOTE and EXAMPLE callouts, two tables (three
+  meanings of the term; who decides by company size), one three-question step list, one three-action list.
+- Angle: page one is Bullseye, SalesHive, amplifa, nrev, getbackdrop and branding5 glossaries plus Dock, ZoomInfo
+  and Prospeo guides; all are vendor funnels that define the term as budget plus sign-off, list roles, and cite
+  size figures mostly without links. This page separates the three meanings (signer, economic buyer, buying
+  group), gives a who-decides-by-company-size table, a three-question test in the exact words, three cases where
+  the decision maker is the wrong first contact, and the two LinkedIn searches that surface one before the first
+  call. Outside numbers come only from pages opened today: Forrester State of Business Buying 2026 blog (nearly
+  18,000 buyers; 13 internal and 9 external participants; procurement decides 53% of the time), Belkins 2026
+  buying committee study (1,871 ICP submissions; 4.6 titles per SMB deal; 45.2% list 1 to 3; CTO 65.4%, CEO
+  33.8%, owner 16.8%; labelled as intended targeting), Wynter survey (300 leaders at $50M+ companies; 30% of CFOs
+  final-approval gatekeepers; 78% of finance leaders verify independently; group of five; shortlist of three).
+  Intentsly facts: the 14-demo story only; no price, no reply-rate figure.
+- Keywords: 10 `learn` keywords remain queued after this run (next: what is a prospect list in sales), so no new
+  keywords were added.
+- Live check: see the run report (sitemap and page fetched about 4 minutes after the push).
+- For the founder: (1) the three drafts in blog/drafts/ stay blocked until the one-character `kw_in` fix in
+  scripts/blog_gate.py is made by hand (rstrip("s") strips the s from "business" and "process"); (2) a sentence or
+  two on how the 14 demos were qualified (who the founders were, company size, what they replied) would let the
+  lessons use the story more specifically than "founders complaining about cold outreach burnout"; (3) the 21%
+  reply rate row in proof.md reads "verified: say ..." rather than "verified", so the gate never counts it; if
+  the figure may be used, a plain "verified" status cell would let it through.
