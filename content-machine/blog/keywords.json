@@ -2260,8 +2260,8 @@
    "intent": "informational",
    "difficulty": "medium",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "what-is-a-prospect-list-in-sales",
    "monthly_volume": null,
    "section": "learn"
   },
