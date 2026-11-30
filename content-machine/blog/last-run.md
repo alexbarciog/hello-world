@@ -41,7 +41,11 @@
   that Reddit and X are manual channels. No price stated.
 - Queue after this run: 10 `solutions` keywords queued (next: how to get clients for a content marketing agency),
   3 `solutions` keywords blocked.
-- Post-push check: see the run report (sitemap and page fetched about 4 minutes after the push).
+- Post-push check (4 minutes after the push, 13:58 UTC): NOT VERIFIED. The web-fetch agent's requests for
+  https://intentsly.com/sitemap.xml and https://intentsly.com/solutions/find-clients-as-a-fractional-cro were held
+  behind a fetch-permission prompt that nobody was present to answer, and curl from the workspace cannot reach
+  intentsly.com (proxy allowlist). The database row is status = published and the push landed on main as 71d52f7,
+  so the page should be live once the deploy finished; please open the URL to confirm.
 
 ## For the founder
 - A real fractional-CRO or sales-consultant customer story would replace the "we are not a fractional CRO practice"
