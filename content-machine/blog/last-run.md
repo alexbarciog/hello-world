@@ -39,3 +39,9 @@
   story about one customer's list before and after Intentsly (even anonymised) would give the lead/hot lead/cold lead
   lessons a first-hand example instead of a labelled hypothetical; (3) confirm whether the Signal Playbook includes a
   LinkedIn search string per signal, since the pages currently say "LinkedIn trigger and a script" per product.md.
+- Post-push check (4 minutes after the push, 19:32 UTC): NOT VERIFIED. The web-fetch agent's requests for
+  https://intentsly.com/sitemap.xml and https://intentsly.com/learn/what-is-a-prospect-list-in-sales were held
+  behind a fetch-permission prompt that nobody was present to answer (two attempts), and curl from the workspace
+  cannot reach intentsly.com (proxy allowlist, 403). The database row is status = published and the push landed on
+  main as 0a6d012, so the page should be live once the deploy finished; please open the URL to confirm. This is the
+  second run in a row blocked on the same prompt: approving fetches of intentsly.com once would fix it for future runs.
