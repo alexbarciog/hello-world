@@ -40,7 +40,11 @@
   leads from real-time signals), product.md AI SDR features only (replies on LinkedIn, holds the conversation,
   sends the calendar link), playbook row (12 signals and 8 to ignore). No price stated. Hypothetical example
   labelled (restaurant-group payroll founder).
-- Post-push check: see the commit note appended below after the 4-minute wait.
+- Post-push check (19:32 UTC, 4 minutes after push 03e6d9b): could not open https://intentsly.com/learn/what-is-lead-response-time
+  or https://intentsly.com/sitemap.xml; WebFetch required a URL-provenance approval that nobody was present to grant,
+  and the shell cannot reach intentsly.com (proxy 403). GitHub reports the "Workers Builds: hello-world" check for
+  03e6d9b completed with conclusion success, so the deploy ran; whether the page renders and the sitemap lists it
+  is unverified this run. Next run should re-check both URLs.
 - Learn queue after this run: 8 keywords still queued (next: what is a job change signal in sales). No new
   keywords added (threshold is fewer than 5).
 - For the founder: (1) the dogfooding story still has no first-hand detail about response time (how fast the AI
