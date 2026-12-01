@@ -48,4 +48,10 @@
   recommend" phrasings are good keyword-agent seeds, since the page recommends them as the main signal for this
   niche; (4) the three blocked drafts (AI consulting, executive coaching, startup outbound process) still need the
   first-hand material noted in their `blocked:` lines.
-- Post-push check: see the end of this file (written after the push).
+- Post-push check (4 minutes after the push, 13:52 UTC): NOT DIRECTLY VERIFIED. The web-fetch agent's requests for
+  https://intentsly.com/sitemap.xml and https://intentsly.com/solutions/find-clients-for-a-market-research-firm were
+  held behind a fetch-permission prompt that nobody was present to answer (PROVENANCE_REQUIRED, same as the last two
+  runs), and curl from the workspace cannot reach intentsly.com. What could be checked: the GitHub check run
+  "Workers Builds: hello-world" on commit 3f77e99 reports completed / success, so the deploy that turns the row into
+  static HTML and updates the sitemap finished, and the database row is status = published. Please open the URL to
+  confirm. Third run in a row blocked on the same prompt: approving fetches of intentsly.com once would fix it.
