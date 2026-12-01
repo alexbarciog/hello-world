@@ -2507,8 +2507,8 @@
    "intent": "commercial",
    "difficulty": "low",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "find-clients-for-a-market-research-firm",
    "monthly_volume": null,
    "who_ranks": "ClickUp template page, Clutch guides, QuestionPro, Greenbook, Drive Research, Apollo insights page, Unleash Cash (checked 2026-11-28)"
   },
