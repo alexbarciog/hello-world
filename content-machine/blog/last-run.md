@@ -1,65 +1,69 @@
-# Last run: 2026-12-02 (learn task; fired ~19:15 UTC, 21:15 Bucharest)
+# Last run: 2026-12-03 (compare task; fired ~22:10 UTC 2 Dec, 00:10 Bucharest 3 Dec)
 
-- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world on local `main` at cd58edc;
+- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world on local `main` at 143cc1d;
   `add_repo` is not exposed as a tool in this session (the repo is already in scope), so the existing clone was
   used and `git pull origin main` reported it up to date. Supabase: the lowercase "supabase" connector failed with a
   proxy tunnel error at session start; the "Supabase" connector connected and was used. Web search and WebFetch
-  worked. The LinkedIn help page on job-change notifications (linkedin.com/help/.../86236) refused the fetch
-  (robots), so the Catch Up tab is sourced to TechCrunch's launch coverage instead.
+  worked for lagrowthmachine.com pages reached through search results or links on fetched pages; three URLs
+  (lagrowthmachine.com/linkedin-safety/, help.lagrowthmachine.com, developers.lagrowthmachine.com) needed a
+  URL-provenance approval nobody was present to grant and were not opened.
 - Drafts in progress: the three drafts in `blog/drafts/` still carry a `blocked:` line (AI consulting, executive
   coaching, startups outbound guide; all blocked by the gate's trailing-"s" keyword matching), so none was resumed.
-- Keyword (published): what is a job change signal in sales (learn, linkedin-signals cluster, lesson,
-  informational, priority 3, difficulty medium). First keyword tried. blog_gate.py failed on the first run only on
-  meta_description length (174 chars) and opening paragraph length (96 words), on the second run only on the
-  opening paragraph (91 words), and passed on the third run with no warnings; blog_cloud.py sql printed
-  "ready": true on its first and only run.
-  "What Is a Job Change Signal in Sales? Three Kinds of Move"
-  https://intentsly.com/learn/what-is-a-job-change-signal-in-sales
-- Database: one upsert, the generated blog/out/what-is-a-job-change-signal-in-sales.sql (24,087 bytes, md5
-  99db1a8adb2611c57da0b6945e29aba9), pasted whole into the Supabase connector. Returned slug
-  what-is-a-job-change-signal-in-sales, status = published, published_at 2026-12-02 19:23:43 UTC. No other writes.
-- Gate: 2,880 words by the gate's count including table cells (about 2,350 in prose with summary and FAQ, over the
-  1,800 lesson guide but in line with the funding and hiring lessons), 9 H2, 6 FAQ, 9 internal links
-  (/learn/what-is-a-champion-in-sales, /learn/what-is-a-trigger-event-in-sales, /learn/what-is-a-buying-signal,
-  /learn/what-is-a-hiring-signal-in-sales, /learn/what-is-a-funding-signal-in-sales, /learn,
-  /guides/track-job-changes-on-linkedin-for-sales, /features/linkedin-signals, /signal-playbook), 14 external
-  source links, four tables (evidence, timing windows, four-question test, term comparison), a stats strip, one
-  TIP callout, one message card, a five-item typed list and a three-step "this week" list.
-- Sources opened for numbers: BLS Employee Tenure January 2026 (median 4.1 years; 20.6% with employer 12 months
-  or less) and table 6 (management 6.1 years, sales and related 3.3); BLS JOLTS October 2026 (5.4 million hires,
-  3.3 million quits); LinkedIn State of Sales 2022 (86% of sellers had a deal lost or stalled because a key
-  stakeholder left; 750 buyers and 750 sellers); Intintoli, Serfling and Shaikh, JFQA 2017 abstract (suppliers
-  lose sales after a customer's CEO change); UserGems' 5,000-opportunity analysis labelled as vendor data (54%
-  larger deals, 12% shorter cycles). Ranking pages read for intent and gaps: Salesforge, Autobound, Komo,
-  ZoomInfo, Saber, lemlist, UserGems, Datamagnet, Clay docs, the Indie Hackers post on the unsourced "70% in 100
-  days" figure. Their multipliers (2x, 3-5x, 74%) were unsourced and are named as such, not used.
-- Angle: ranking pages are vendor glossaries that define the signal as an alert and give contradictory timing
-  windows (24-48 hours, 30 days, weeks 3-8, 90 days, 100 days) resting on a Gartner figure that Autobound itself
-  footnotes as having no primary source; this page separates the three kinds of evidence (profile update, post by
-  the person, exit at an account you serve), explains the profile-update lag, cites the one peer-reviewed study
-  (incumbents losing, not newcomers winning), gives a four-question test and a three-row timing table, and states
-  plainly that Intentsly reads posts and engagement rather than keeping a job-change database.
-  Intentsly facts used: keyword-post monitoring and ICP scoring from product.md; the playbook's "12 buying signals
-  worth chasing and 8 to ignore" (verified proof row). No price, no customer numbers, no Reddit or X claims. Job
-  changes stated as not monitored as a database field.
-- Push: `git push origin HEAD:main` succeeded (cd58edc..f004403) at 19:24:23 UTC.
-- Post-push check (19:28 UTC, 4 minutes after the push): GitHub reports the "Workers Builds: hello-world" check for
-  f004403 completed with conclusion success at 19:25:56 UTC, so the deploy ran, and the database row shows status =
-  published. Could not open https://intentsly.com/learn/what-is-a-job-change-signal-in-sales or
-  https://intentsly.com/sitemap.xml: WebFetch required a URL-provenance approval that nobody was present to grant
-  (same as the 2026-12-01 and earlier 2026-12-02 runs), and the shell cannot reach intentsly.com (proxy refused).
-  Whether the page renders and the sitemap lists it is unverified this run; the next run should re-check both.
-- Queue: 7 `learn` keywords still queued after this run (next: "what is a discovery call in sales"), so no new
-  keywords were added.
+- Keyword (published): intentsly vs la growth machine (compare, intentsly-vs cluster, comparison, commercial,
+  priority 2, difficulty medium). First keyword tried. blog_gate.py failed on the first run only on
+  meta_description length (161 chars) and opening paragraph length (100 words), on the second run only on the
+  opening paragraph (95 words), on the third only on the opening paragraph (92 words), and passed on the fourth
+  with no warnings after a two-word trim; blog_cloud.py sql printed "ready": true on its first and only run.
+  "Intentsly vs La Growth Machine: Multichannel or AI SDR?"
+  https://intentsly.com/compare/intentsly-vs-la-growth-machine
+- Database: one upsert, the generated blog/out/intentsly-vs-la-growth-machine.sql (25,882 bytes, md5
+  968dcec1d5fd9e0bf43e1cd192b0fb5b), pasted whole into the Supabase connector. Returned slug
+  intentsly-vs-la-growth-machine, status = published, published_at 2026-12-02 22:18:56 UTC. No other writes.
+- Gate: 2,963 words by the gate's count including table cells (about 2,300 in prose with summary and FAQ, in the
+  1,300 to 2,500 comparison range), 8 H2, 6 FAQ, 10 internal links (/try-ai, /features/linkedin-signals,
+  /blog/linkedin-buying-signals, /features/ai-sdr, /pricing, /guides/set-up-signal-based-outbound,
+  /blog/track-competitor-linkedin-post-engagers, /compare/intentsly-vs-waalaxy, /compare/intentsly-vs-lemlist,
+  /compare), 8 external source links all on lagrowthmachine.com, a 13-row "at a glance" table, one NOTE callout,
+  a five-step switch list.
+- Sources opened for competitor facts (all lagrowthmachine.com, opened this run): /pricing/ (Basic €50, Pro €100,
+  Ultimate €150 per identity per month billed yearly with €60/€120/€180 crossed out; identities, credits, add-ons,
+  14-day no-card trial, euro invoicing), /features/intent-data/ (Intent Signals sources, persona filters, 24-hour
+  check, Pro and up), /features/ai/ (Reply Agent beta: approved playbook, two follow-ups, hands leads to a person;
+  AI Messages "You edit before anything goes out"; MCP server), /features/meetings/ (one inbox; Reply Agent does
+  not book meetings "No, on purpose"; Slack alerts; Won/Lost tags), /features/linkedin-automation/ (actions, import
+  sizes 1,000 / 2,500, Sales Navigator optional, cloud, 24-hour invitation pause), /features/deliverability/
+  (recommended 25 to 50 invitations and up to 100 messages a day, mobile proxy per identity, 30-minute wait, no
+  built-in warm-up), /features/data/ (27M+ companies, nine-provider waterfall, credit costs), / (homepage: channels
+  incl. calls and X, "since 2017", "Export campaign and lead data anytime, or pull it into your dashboards via API
+  and Zapier"). Also read but not cited: /lagrowthmachine-limits-work-hours/ (limits dated Dec 2023, superseded by
+  the deliverability page). Ranking pages read for intent and gaps: G2 grids (LGM vs Waalaxy, Expandi, Skylead,
+  lemlist, Instantly), Waalaxy's blog review, ZoomInfo Pipeline review and alternatives, LGM's own three-way posts.
+  LGM customer numbers on its pages (€1.2M, 6x, 15%+, 90%) were not used.
+- Angle: no ranking page mentions Intentsly, and none says who answers the reply; this page names the two
+  deciding rows (lead source: import or daily Intent Signals vs continuous signal watching with ICP scoring; reply:
+  Reply Agent hands interested leads to a person and does not book vs the AI SDR holding the thread to the
+  calendar link), states the Intent Signals overlap plainly, prints both tools' daily limits, and lists seven
+  cases where La Growth Machine is the better buy (multichannel incl. calls and X, database and enrichment, teams,
+  API/MCP, message approval, volume, non-LinkedIn intent sources).
+  Intentsly facts used: product.md features and limits; verified proof rows (14 demos in 14 days, 4x reply rate,
+  21% reply rate across customers Oct 2026, 2 to 4 meetings a week typical, around 1,000 leads a month per agent,
+  7-day trial, 2 accounts, 30/30 caps with 15 recommended). No price, no Reddit or X claims.
+- "How to switch": LGM's site states export exists (homepage sentence) but no opened page describes the steps, so
+  the section quotes that sentence, says the click path is not described, and gives a five-step checklist that
+  does not invent clicks.
+- Push and post-push check: see the commit `compare: publish intentsly-vs-la-growth-machine`; result recorded in
+  the run report (the live check runs about 4 minutes after the push).
+- Queue: 11 `compare` keywords still queued after this run (next: "intentsly vs artisan"), so no new keywords
+  were added.
 - For the founder:
   1. `scripts/blog_gate.py` `kw_in` strips every trailing "s" (`w.rstrip("s")`), so any keyword containing
      "business" or "process" can never pass the title/meta/H2 checks. Three complete drafts are still waiting on
      that one-line fix (strip a single "s"); the tasks are not allowed to edit `scripts/`.
-  2. Lessons on signals keep saying "Intentsly reads posts and engagement, not a job-change database". If a
-     job-change or new-role signal is on the roadmap (or if keyword agents already catch "excited to start" posts
-     reliably), a line in product.md would let these pages say so with more confidence.
-  3. A first-hand number for this cluster would help: how many of the 14 demos (or any customer's meetings) came
-     from a new-role post, or a reply rate on messages sent to people who just posted about a new job. Lessons
-     currently cite only government and third-party data.
-  4. Allow intentsly.com for these sessions (Settings > Capabilities) so the post-push live check can run from the
-     shell as a fallback when WebFetch needs an approval nobody is present to give.
+  2. Compare pages keep saying "Intentsly has export, no API" and "native HubSpot, Cal.com, Google Calendar".
+     If an API, CSV export format or more CRM integrations are on the roadmap or already live, a line in
+     product.md would let these pages say so.
+  3. A first-hand switching story (one customer who moved from a sequence tool to Intentsly: what they exported,
+     what they set up first, what changed in reply rate) would make every "How to switch" section concrete.
+  4. Allow intentsly.com and competitor domains for these sessions (Settings > Capabilities) so post-push live
+     checks and competitor help-centre pages can be opened without a URL-provenance approval nobody is present to
+     give; this run could not open LGM's help centre or API docs for that reason.
