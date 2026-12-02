@@ -51,8 +51,18 @@
 - "How to switch": LGM's site states export exists (homepage sentence) but no opened page describes the steps, so
   the section quotes that sentence, says the click path is not described, and gives a five-step checklist that
   does not invent clicks.
-- Push and post-push check: see the commit `compare: publish intentsly-vs-la-growth-machine`; result recorded in
-  the run report (the live check runs about 4 minutes after the push).
+- Push: `git push origin HEAD:main` succeeded (143cc1d..756a87b) at 22:19:39 UTC.
+- Post-push check (22:23 to 22:27 UTC, 4 to 8 minutes after the push): GitHub reports the "Workers Builds:
+  hello-world" check for 756a87b completed with conclusion success at 22:20:50 UTC, so the deploy ran after the
+  database row existed (22:18:56 UTC). Could not open https://intentsly.com/compare/intentsly-vs-la-growth-machine
+  or https://intentsly.com/sitemap.xml directly: WebFetch required a URL-provenance approval nobody was present
+  to grant (same as every run since 2026-12-01), and the shell cannot reach intentsly.com. The homepage and the
+  /compare index were reachable through search-result provenance: the /compare index served to this run listed
+  13 comparison pages and did NOT include the La Growth Machine page, nor /compare/intentsly-vs-lemlist (published
+  26 Nov) or /compare/intentsly-vs-dripify (published 19 Nov). Either the index HTML is cached at the edge or the
+  prerender is not picking up newer rows; the per-page URL is unverified this run. Separately, every title on the
+  /compare index renders as "Intentsly vs Intentsly vs <Tool>: ..." (the index prepends "Intentsly vs " to titles
+  that already start with it); that is website code, which these tasks do not touch.
 - Queue: 11 `compare` keywords still queued after this run (next: "intentsly vs artisan"), so no new keywords
   were added.
 - For the founder:
@@ -67,3 +77,7 @@
   4. Allow intentsly.com and competitor domains for these sessions (Settings > Capabilities) so post-push live
      checks and competitor help-centre pages can be opened without a URL-provenance approval nobody is present to
      give; this run could not open LGM's help centre or API docs for that reason.
+  5. Check the live /compare index: it showed 13 pages to this run and was missing the three newest comparisons
+     (dripify, lemlist, La Growth Machine), and every title on it reads "Intentsly vs Intentsly vs <Tool>". If the
+     index is prerendered and cached, a cache purge after each deploy would fix the first; the second is a
+     one-line title fix in the index component.
