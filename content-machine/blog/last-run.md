@@ -42,8 +42,13 @@
   Intentsly facts used: keyword-post monitoring and ICP scoring from product.md; the playbook's "12 buying signals
   worth chasing and 8 to ignore" (verified proof row). No price, no customer numbers, no Reddit or X claims. Job
   changes stated as not monitored as a database field.
-- Push: see the commit `learn: publish what-is-a-job-change-signal-in-sales` on main.
-- Post-push check: recorded below after the 4-minute wait.
+- Push: `git push origin HEAD:main` succeeded (cd58edc..f004403) at 19:24:23 UTC.
+- Post-push check (19:28 UTC, 4 minutes after the push): GitHub reports the "Workers Builds: hello-world" check for
+  f004403 completed with conclusion success at 19:25:56 UTC, so the deploy ran, and the database row shows status =
+  published. Could not open https://intentsly.com/learn/what-is-a-job-change-signal-in-sales or
+  https://intentsly.com/sitemap.xml: WebFetch required a URL-provenance approval that nobody was present to grant
+  (same as the 2026-12-01 and earlier 2026-12-02 runs), and the shell cannot reach intentsly.com (proxy refused).
+  Whether the page renders and the sitemap lists it is unverified this run; the next run should re-check both.
 - Queue: 7 `learn` keywords still queued after this run (next: "what is a discovery call in sales"), so no new
   keywords were added.
 - For the founder:
