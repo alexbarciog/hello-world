@@ -49,7 +49,17 @@
   booking, HubSpot). Languages stated as English, Romanian, German, Dutch, with the honest note that French or
   Spanish buyers are reached through English-language posts. Job-post and job-change signals stated as not
   monitored. No price. No Reddit or X claims.
-- Post-push check: pending (sitemap and page fetched about 4 minutes after the push; result appended below).
+- Push: the clone had a detached HEAD (local `main` was stale at ab39b13), so `git push origin main` was rejected
+  as non-fast-forward; `git push origin HEAD:main` succeeded (269ed54..fadf38c) at 13:49:49 UTC and local `main`
+  was realigned to it.
+- Post-push check (13:54 UTC, 4 minutes after the push): could not open
+  https://intentsly.com/solutions/get-clients-for-a-translation-agency or https://intentsly.com/sitemap.xml;
+  WebFetch required a URL-provenance approval that nobody was present to grant, and the shell cannot reach
+  intentsly.com (proxy 403), the same as the 2026-12-01 run. GitHub reports the "Workers Builds: hello-world"
+  check for fadf38c completed with conclusion success at 13:51:56 UTC, so the deploy ran; the database row shows
+  status = published. Whether the page renders and the sitemap lists it is unverified this run. Next run should
+  re-check both URLs, and Alex can allow intentsly.com for these sessions (Settings > Capabilities) so the check
+  can run unattended.
 - Queue: 8 `solutions` keywords still queued after this run (next: "how to get clients for a content marketing
   agency"), so no new keywords were added. Site-wide: 18 blog, 13 guides, 12 compare, 8 learn queued; 3 solutions
   and 1 guides keyword blocked.
