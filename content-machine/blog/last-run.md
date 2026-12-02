@@ -1,54 +1,67 @@
-# Last run: 2026-12-01 (learn task; fired ~19:10 UTC, 21:10 Bucharest)
+# Last run: 2026-12-02 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
 
 - Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world on local `main`; `add_repo` is not
   exposed as a tool in this session (the repo is already in scope), so the existing clone was used and
-  `git pull origin main` reported it up to date at 6195fb2. Supabase: the lowercase "supabase" connector failed
+  `git pull origin main` reported it up to date at 269ed54. Supabase: the lowercase "supabase" connector failed
   with a proxy tunnel error at session start; the "Supabase" connector connected and was used. Web search and
-  WebFetch worked. hbr.org's 2011 article page is paywalled (abstract only) and a direct fetch needed a
-  permission nobody was there to grant, so its numbers are cited through Cience's summary and labelled as such.
+  WebFetch worked. The ProZ training-blog result (training.proz.com) now redirects to the prozblog.com home page,
+  so it was not usable as a ranking page.
 - Drafts in progress: the three drafts in `blog/drafts/` still carry a `blocked:` line (AI consulting, executive
-  coaching, startups outbound guide), so none was resumed.
-- Keyword (published): what is lead response time (learn, fundamentals cluster, lesson, informational, priority 3,
-  difficulty medium). First keyword tried. blog_gate.py failed once (meta_description 166 chars; "10%", "100x",
-  "21x" in paragraphs without a link) and passed on the second run with no warnings; blog_cloud.py sql printed
+  coaching, startups outbound guide; all blocked by the gate's trailing-"s" keyword matching), so none was resumed.
+- Keyword (published): how to get clients for a translation agency (solutions, find-customers cluster, landing,
+  commercial, priority 3, difficulty low). First keyword tried. blog_gate.py failed on the first run (opening
+  paragraph 99 words; "69%" repeated in a paragraph without its link; title within 0.75 similarity of four
+  published "How to Get Clients for a ... Agency: ... Signals" titles), then on two more runs only for the opening
+  paragraph length (92, 91 words), and passed on the fourth run with no warnings; blog_cloud.py sql printed
   "ready": true on its first and only run.
-  "What Is Lead Response Time? Formula, Benchmarks and Limits"
-  https://intentsly.com/learn/what-is-lead-response-time
-- Database: one upsert, the generated blog/out/what-is-lead-response-time.sql (20,966 bytes, md5
-  e12417d01fbaa68c5598b9b7fcafe0aa), pasted whole into the Supabase connector. Returned slug
-  what-is-lead-response-time, status = published, published_at 2026-12-01 19:27:06 UTC. No other writes.
-- Gate: 2,450 words by the gate's count including table cells (about 2,000 in prose with summary and FAQ, over
-  the 1,800 lesson guide but under the 4,000 cap), 8 H2, 6 FAQ, 8 internal links (/learn/what-is-a-sales-cadence,
-  /learn/what-is-a-warm-lead, /features/ai-sdr, /case-studies, /signal-playbook, /learn/what-is-a-buying-signal,
-  /learn/what-is-lead-qualification, /learn), 7 external source links, three tables (clock start/stop per lead
-  type, five-column measurement sheet, six studies with sample and what each measured), a three-way comparison
-  table, one message card, NOTE and TIP callouts, three-step "this week" list.
-- Sources opened for numbers: the 2007 InsideSales/MIT Lead Response Management Study PDF (mortech.com mirror:
-  6 companies, 15,000+ leads, 100x contact and 21x qualification odds at 5 vs 30 minutes), Drift's 2017 survey on
-  Medium (433 companies, 7% within 5 minutes, 55% not within 5 business days), Workato's March 2026 study (114
-  companies, 1 emailed within 5 minutes, average email 11h54m, 31% called), InsideSales ResponseAudit 2012 (about
-  47 hours average, median under 3 hours, 87% email), HubSpot's write-up of an InsideSales audit (median first call
-  3h08m, 47% never responded, median one attempt), Cience's summary of the 2011 HBR audit (2,241 companies, 37%
-  within an hour, 23% never, 42 hours an average among responders), LeanData April 2026 (processing time vs rep
-  response time split).
-- Angle: ranking pages (Chili Piper, LeanData, Geckoboard, Podium, Workato) quote "21x", "100x" and "42 hours"
-  without the sample behind them; this page defines the clock start and stop for five lead types including a
-  public buying signal, gives a five-column measurement sheet and three numbers to report (median, slowest tenth,
-  share inside target), puts six studies in one table with sample and what each measured, sets targets per lead
-  type, and extends the metric to buyers posting in public.
+  "How to Get Clients for a Translation Agency: 7 Market Moves"
+  https://intentsly.com/solutions/get-clients-for-a-translation-agency
+- Database: one upsert, the generated blog/out/get-clients-for-a-translation-agency.sql (25,564 bytes, md5
+  0be2a24c5ef54859f889a1581e44602c), pasted whole into the Supabase connector. Returned slug
+  get-clients-for-a-translation-agency, status = published, published_at 2026-12-02 13:48:45 UTC. No other writes.
+- Gate: 3,132 words by the gate's count including table cells (about 2,300 in prose with summary and FAQ, over the
+  2,000 landing guide but under the 4,000 cap, in line with the other solutions pages), 7 H2, 6 FAQ, 15 internal
+  links (/learn/what-is-a-buying-signal, /guides/track-hiring-signals-for-sales,
+  /guides/track-job-changes-on-linkedin-for-sales, /learn/what-is-an-ideal-customer-profile,
+  /guides/qualify-leads-before-outreach, /guides/warm-up-linkedin-account-for-outreach,
+  /guides/write-linkedin-outreach-message, /guides/linkedin-search-operators-for-prospecting, /features/ai-sdr,
+  /features/linkedin-signals, /case-studies, /solutions/find-clients-for-a-marketing-agency, /solutions, /try-ai,
+  /signal-playbook), 3 external source links, the seven-signal table (Signal | Where | What it means | What to
+  do), the Intentsly mapping table, two message cards, TIP and NOTE callouts, a six-step week-one plan.
+- Sources opened for numbers: ELIS 2025 report PDF on the EC Knowledge Centre (1,322 participants; 50% of language
+  companies reported a 2024 revenue decrease averaging 19%; sales-related challenges rank first; direct clients
+  69% of language company business; MT used on 50% of handled projects), ATA "Finding your first translation
+  clients" by Corinne McKay (300 to 500 prospects in year one), ATA "Direct client contact ideas" (contacts'
+  contacts on LinkedIn, companies entering a market). Ranking pages read for intent and gaps: gespoint.com,
+  awtomated.com, novalexy.com, chatscontrol.com, clickup.com; their statistics were unsourced and not used.
+- Angle: ranking pages list generic tactics (niche, website, ProZ, associations, referrals, partnerships, trade
+  fairs) with no LinkedIn search strings, messages, limits or primary data; this page names seven LinkedIn moments
+  when a company of 20 to 500 people decides to pay a translation agency (expansion announcement, first
+  localization or international-marketing job post, multilingual launch, public ask for a translator, first
+  international sales hire, regulatory submission abroad, complaint about machine-translated copy), gives the
+  search string and message for each, uses the ELIS 2025 data, states the 15/30 daily LinkedIn limits, and says
+  when referrals, partnerships and directories beat outreach.
   Intentsly facts used: the story file (14 qualified demos in 14 days, zero manual outreach, 4x reply rate, most
-  leads from real-time signals), product.md AI SDR features only (replies on LinkedIn, holds the conversation,
-  sends the calendar link), playbook row (12 signals and 8 to ignore). No price stated. Hypothetical example
-  labelled (restaurant-group payroll founder).
-- Post-push check (19:32 UTC, 4 minutes after push 03e6d9b): could not open https://intentsly.com/learn/what-is-lead-response-time
-  or https://intentsly.com/sitemap.xml; WebFetch required a URL-provenance approval that nobody was present to grant,
-  and the shell cannot reach intentsly.com (proxy 403). GitHub reports the "Workers Builds: hello-world" check for
-  03e6d9b completed with conclusion success, so the deploy ran; whether the page renders and the sitemap lists it
-  is unverified this run. Next run should re-check both URLs.
-- Learn queue after this run: 8 keywords still queued (next: what is a job change signal in sales). No new
-  keywords added (threshold is fewer than 5).
-- For the founder: (1) the dogfooding story still has no first-hand detail about response time (how fast the AI
-  SDR replied to a signal, hours between a buyer's post and the first reply, any reply-rate difference by delay);
-  one measured number would let the next lesson on timing use Intentsly data instead of 2007 phone logs.
-  (2) A verified row for "median time from signal to first message across customers" would strengthen this page
-  and the AI SDR lesson. (3) The three blocked drafts still wait on first-hand material.
+  leads from real-time signals), verified proof rows (around 1,000 leads a month per agent and 2 to 4 meetings a
+  week, attributed to October 2026; 2 accounts, 30/30 caps, 15 recommended; 12 signals and 8 to ignore; /try-ai
+  with no account), product.md features only (keyword posts, post engagement, competitor followers and engagers,
+  hashtag engagement, ICP scoring, verified emails, export, AI SDR on LinkedIn only with Cal.com/Google Calendar
+  booking, HubSpot). Languages stated as English, Romanian, German, Dutch, with the honest note that French or
+  Spanish buyers are reached through English-language posts. Job-post and job-change signals stated as not
+  monitored. No price. No Reddit or X claims.
+- Post-push check: pending (sitemap and page fetched about 4 minutes after the push; result appended below).
+- Queue: 8 `solutions` keywords still queued after this run (next: "how to get clients for a content marketing
+  agency"), so no new keywords were added. Site-wide: 18 blog, 13 guides, 12 compare, 8 learn queued; 3 solutions
+  and 1 guides keyword blocked.
+- For the founder:
+  1. `scripts/blog_gate.py` `kw_in` strips every trailing "s" (`w.rstrip("s")`), so any keyword containing
+     "business" or "process" can never pass the title/meta/H2 checks. Three complete drafts are waiting on that
+     one-line fix (strip a single "s"); the tasks are not allowed to edit `scripts/`.
+  2. Solutions pages keep reusing the one 14-demo story. A translation, localization or language-services customer
+     (or any agency customer) with a number you can verify would give these pages a first-hand example instead of
+     the "we are not a translation agency, but" framing.
+  3. If keyword monitoring also works in French, Spanish or other languages, add them to product.md; the page
+     currently says English, Romanian, German and Dutch only.
+  4. Title similarity: the gate rejects any new "How to Get Clients for a <X> Agency: <N> Signals" title as too
+     close to the four already published, so future agency pages need a different suffix pattern (this one uses
+     "7 Market Moves").
