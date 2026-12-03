@@ -56,8 +56,8 @@
    "intent": "commercial",
    "difficulty": "medium",
    "priority": 2,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "phantombuster-alternatives-for-linkedin",
    "monthly_volume": null,
    "section": "blog"
   },
