@@ -2026,8 +2026,8 @@
    "intent": "commercial",
    "difficulty": "medium",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "get-clients-for-a-content-marketing-agency",
    "monthly_volume": null,
    "who_ranks": "vendor blogs: AgencyAnalytics, Constant Contact, ClickUp, Smashing Magazine (checked 2026-11-21)"
   },

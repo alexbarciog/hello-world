@@ -1,50 +1,49 @@
-# Last run: 2026-12-03 (blog task; fired ~06:40 UTC, 08:40 Bucharest)
+# Last run: 2026-12-03 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
 
-- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world; `add_repo` is not exposed as a tool
-  in this session (the repo is already in scope), so the existing clone was used and `git pull origin main` brought
-  it to 0e8a80e. Supabase: the lowercase "supabase" connector failed with a proxy tunnel error at session start; the
-  "Supabase" connector connected and was used. Web search and WebFetch worked for pages reached through search
-  results; phantombuster.com/pricing, phantombuster.com/blog/tools/phantombuster-vs-heyreach-linkedin-automation/
-  and linkedhelper.com/pricing needed a URL-provenance approval nobody was present to grant, so PhantomBuster plan
-  facts come from its support-centre plan article and pricing explainer (both phantombuster.com), and Linked Helper
-  prices from its own comparison pages. blogv2.phantombuster.com could not be fetched (robots.txt unreachable).
-- Drafts in progress: the three drafts in `blog/drafts/` still carry a `blocked:` line (AI consulting, executive
-  coaching, startups outbound guide), so none was resumed.
-- Keyword (published): phantombuster alternatives for linkedin (blog, competitor cluster, alternatives,
-  commercial, priority 2, difficulty medium). First keyword tried.
-  "PhantomBuster Alternatives for LinkedIn, by the Job You Ran"
-  https://intentsly.com/blog/phantombuster-alternatives-for-linkedin
-- Gate: blog_gate.py failed on the first run on meta_description length (178 chars) and on the 21% reply-rate figure
-  (the proof row's status reads "verified: say ..." rather than the bare "verified" the gate matches, so the figure
-  needed a link in its paragraph; the paragraph now links intentsly.com/case-studies); the second run failed only on
-  meta_description (173), the third only on meta_description (161). After a one-character trim, blog_cloud.py sql
-  printed "ready": true on its first run; two truth-pass wording edits (Intentsly export sentence, Clay LinkedIn
-  sentence) were made and blog_cloud.py sql re-run, "ready": true again with no warnings.
-- Database: one upsert, the generated blog/out/phantombuster-alternatives-for-linkedin.sql (25,757 bytes, md5
-  5cf4e865bb42789950818af1e2cb8ad4), pasted whole into the Supabase connector. Returned slug
-  phantombuster-alternatives-for-linkedin, status = published, published_at 2026-12-03 07:11:46 UTC. No other writes.
-- Article: 3,133 words by the gate's count including table cells, 7 H2, 6 FAQ, 9 internal links (/pricing,
-  /features/linkedin-signals, /compare/intentsly-vs-phantombuster, /compare/intentsly-vs-waalaxy,
-  /compare/intentsly-vs-clay, /blog/scrape-linkedin-post-likers-and-commenters, /guides/set-up-signal-based-outbound,
-  /try-ai, /case-studies), 11 external source links, two tables (job map; seven-tool comparison with Intentsly first
-  and a "wrong choice if" column), one NOTE and one WARNING callout, two step lists.
-- Sources opened for competitor facts (each vendor's own site, 3 December 2026): support.phantombuster.com plan
-  article (updated 23 Oct 2026: Start $69/$56, Grow $159/$128, Scale $439/$352, hours, slots, credits, trial 2 h,
-  Free plan 30 min and 10-row exports, paid unlimited CSV/JSON, 100 workspace members); phantombuster.com pricing
-  explainer (no mid-cycle top-ups, email credit consumed on every attempt, credits do not roll over);
-  phantombuster.com features guide (130+ automations, platforms, 100 LinkedIn accounts per workspace, 4 rotated,
-  integrations, "Monitor acceptance and response by campaign"); phantombuster.com safe-limits 2026 post (10 to 15 /
-  15 to 25 connection requests, 20 to 40 / 40 to 80 messages); heyreach.io/pricing; waalaxy.com/pricing;
-  linkedhelper.com/compare/linked-helper-vs-waalaxy and /alternatives/phantombuster; apify.com/pricing and
-  apify.com/automation-lab/linkedin-post-scraper; evaboot.com/pricing; clay.com/pricing. Ranking pages read for intent
-  and gaps: waalaxy.com, evaboot.com, linkedhelper.com and zen-mode.io alternatives pages.
-- Keyword queue: 56 still queued, so no keyword refresh was needed.
-- For Alex: (1) Waalaxy's pricing page shows €19/€49/€69, which Linked Helper's page says is the yearly tab; the
-  article says "as displayed" and tells the reader to check the toggle. If you know the monthly figures, the row can
-  be sharpened. (2) Clay's page contradicts itself (cards "Starts at $60/mo", FAQ $185); the article says so. (3) The
-  article says Intentsly "can export" leads and signals without naming formats, per product.md; confirming CSV or API
-  export would let the comparison table state it. (4) The "verified: say ..." proof rows (21%, 2 to 4 meetings,
-  ~1,000 leads) are not matched by the gate's exact "verified" check, so every article has to carry a link in the
-  same paragraph to use them; marking those rows plain "verified" (keeping the phrasing note elsewhere) would stop
-  that workaround. (5) The three blocked drafts are still waiting on the trailing-"s" keyword matching noted on
-  2 December.
+- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
+  exposed as a tool in this session, so `git pull origin main` was run (3f9810e, already up to date). The lowercase
+  "supabase" connector failed with a proxy tunnel error at session start; the "Supabase" connector connected and was
+  used. Web search and WebFetch worked for pages reached through search results. The SparkToro URL copied from a
+  sibling page needed a URL-provenance approval nobody was present to grant; searching for it first and fetching the
+  search-result URL worked.
+- Drafts in progress: all three drafts in `blog/drafts/` carry a `blocked:` line (AI consulting, executive coaching,
+  startups outbound guide), so none was resumed.
+- Keyword (published): how to get clients for a content marketing agency (solutions, find-customers, landing,
+  commercial, priority 3, difficulty medium). First keyword tried.
+  "How to Get Content Marketing Agency Clients: 7 Buying Posts"
+  https://intentsly.com/solutions/get-clients-for-a-content-marketing-agency
+- Title: "How to Get Clients for a Content Marketing Agency: 7 Signals" scored 0.80 similarity against the marketing
+  agency page's title (gate limit 0.75), so the title was reworded to keep every keyword word and clear the check.
+- Gate: blog_gate.py failed once (opening paragraph 93 words, max 90); after a trim it passed with no warnings.
+  blog_cloud.py sql printed "ready": true on its first run, no warnings.
+- Database: one upsert, the generated blog/out/get-clients-for-a-content-marketing-agency.sql (23,557 bytes, md5
+  e0069d9d815987fe13130efc918cf011), pasted whole into the Supabase connector. Returned slug
+  get-clients-for-a-content-marketing-agency, status = published, published_at 2026-12-03 13:53:14 UTC. No other writes.
+- Page: 2,745 words by the gate's count including table cells, 7 H2, 6 FAQ, 13 internal links (/learn/what-is-a-buying-signal,
+  /blog/find-b2b-leads-on-reddit, /learn/what-is-an-ideal-customer-profile, /guides/find-decision-makers-on-linkedin,
+  /guides/write-linkedin-outreach-message, /features/linkedin-signals, /features/ai-sdr, /case-studies,
+  /solutions/find-clients-for-a-marketing-agency, /solutions/find-clients-for-an-seo-agency, /solutions, /try-ai,
+  /signal-playbook), 2 external sources, the required Signal | Where | What it means | What to do table, an Intentsly
+  feature-mapping table, a stats strip, one TIP callout, a five-step week-one plan, a ten-minute content audit template
+  and a message card.
+- Sources opened today: contentmarketinginstitute.com B2B benchmark report for 2026 (1,015 B2B marketers, fielded
+  24 Jun to 14 Aug 2025: 40% / 39% / 33% top challenges, 19% increasing agency/outsourcing spend, 76% LinkedIn most
+  effective thought-leadership channel, 95% use AI applications); sparktoro.com 2025 agency survey (14% healthy
+  pipeline, 59% tried outbound, 9% very effective, 33% not effective, 73% LinkedIn, 70% no full-time sales staff,
+  15% partner referrals top driver). Also read for intent and gaps (not cited): sembly.ai, wordstream.com,
+  databox.com, clickup.com. CMI's 2025 report was opened too but not cited.
+- Intentsly facts used: only verified proof.md rows (14 demos in 14 days, 4x reply rate, ~1,000 leads a month per
+  agent, 2 to 4 meetings a week, 12 signals / 8 to ignore, 2 accounts / 30 / 15 limits, Mike Ruiz quote) and
+  brain/stories/dogfooding-14-demos.md. No price stated. Features only from brain/wiki/product.md; Reddit/X
+  described as manual channels.
+- Solutions keywords still queued after this run: 7 (bookkeeping business, UX design agency, email marketing agency,
+  influencer marketing agency, Webflow agency, demand generation agency, app development agency). Above the
+  5-keyword threshold, so none added.
+- Live check: see the report for this run (sitemap and page fetched about 4 minutes after the push).
+
+## For the founder
+- A real agency customer story (any marketing, content or SEO agency) would replace the "we are not a content
+  agency" framing used on every /solutions agency page. One paragraph with a number the customer approves is enough.
+- The job-post signal is the strongest one on these pages and the product does not monitor it; confirm whether
+  that is on the roadmap so the pages can stop saying "keep it in your own routine".
+- The three blocked drafts (AI consulting, executive coaching, startups outbound) still need first-hand material.
