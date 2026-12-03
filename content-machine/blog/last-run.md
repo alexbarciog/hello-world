@@ -39,7 +39,15 @@
 - Solutions keywords still queued after this run: 7 (bookkeeping business, UX design agency, email marketing agency,
   influencer marketing agency, Webflow agency, demand generation agency, app development agency). Above the
   5-keyword threshold, so none added.
-- Live check: see the report for this run (sitemap and page fetched about 4 minutes after the push).
+- Push: the first `git push` was rejected as non-fast-forward although the remote head (3f9810e, confirmed via the
+  GitHub API) was HEAD's parent; a retry 20 seconds later went through (3f9810e..7064422). Nothing was rebased or
+  force-pushed.
+- Live check (about 5 minutes after the push, 13:58 to 14:05 UTC): https://intentsly.com/solutions lists the new
+  page first, and https://intentsly.com/solutions/get-clients-for-a-content-marketing-agency renders with the H1,
+  7 H2s, the four-column signal table and the six-question FAQ. The sitemap could not be checked: WebFetch of
+  https://intentsly.com/sitemap.xml asked for a URL-provenance approval nobody was present to grant, and curl from
+  the shell is refused by the egress proxy (intentsly.com is not an allowed host). Next run: search for the sitemap
+  URL first, or ask Alex to allow intentsly.com in Settings > Capabilities so the shell can fetch it.
 
 ## For the founder
 - A real agency customer story (any marketing, content or SEO agency) would replace the "we are not a content
