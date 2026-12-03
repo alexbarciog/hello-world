@@ -1965,8 +1965,8 @@
    "intent": "informational",
    "difficulty": "high",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "what-is-a-discovery-call-in-sales",
    "monthly_volume": null
   },
   {

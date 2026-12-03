@@ -1,57 +1,49 @@
-# Last run: 2026-12-03 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
+# Last run: 2026-12-03 (learn task; fired ~19:10 UTC, 21:10 Bucharest)
 
 - Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
-  exposed as a tool in this session, so `git pull origin main` was run (3f9810e, already up to date). The lowercase
+  exposed as a tool in this session, so `git pull origin main` was run (cd134b4, already up to date). The lowercase
   "supabase" connector failed with a proxy tunnel error at session start; the "Supabase" connector connected and was
-  used. Web search and WebFetch worked for pages reached through search results. The SparkToro URL copied from a
-  sibling page needed a URL-provenance approval nobody was present to grant; searching for it first and fetching the
-  search-result URL worked.
+  used. Web search worked. WebFetch worked for URLs exactly as search returned them; two URLs (the outreach.io
+  redirect to outreach.ai, and the Cognism URL with the `?hs_amp=true` parameter removed) needed a URL-provenance
+  approval nobody was present to grant, so the Cognism page was fetched with the parameter kept and Outreach was
+  skipped.
 - Drafts in progress: all three drafts in `blog/drafts/` carry a `blocked:` line (AI consulting, executive coaching,
   startups outbound guide), so none was resumed.
-- Keyword (published): how to get clients for a content marketing agency (solutions, find-customers, landing,
-  commercial, priority 3, difficulty medium). First keyword tried.
-  "How to Get Content Marketing Agency Clients: 7 Buying Posts"
-  https://intentsly.com/solutions/get-clients-for-a-content-marketing-agency
-- Title: "How to Get Clients for a Content Marketing Agency: 7 Signals" scored 0.80 similarity against the marketing
-  agency page's title (gate limit 0.75), so the title was reworded to keep every keyword word and clear the check.
-- Gate: blog_gate.py failed once (opening paragraph 93 words, max 90); after a trim it passed with no warnings.
-  blog_cloud.py sql printed "ready": true on its first run, no warnings.
-- Database: one upsert, the generated blog/out/get-clients-for-a-content-marketing-agency.sql (23,557 bytes, md5
-  e0069d9d815987fe13130efc918cf011), pasted whole into the Supabase connector. Returned slug
-  get-clients-for-a-content-marketing-agency, status = published, published_at 2026-12-03 13:53:14 UTC. No other writes.
-- Page: 2,745 words by the gate's count including table cells, 7 H2, 6 FAQ, 13 internal links (/learn/what-is-a-buying-signal,
-  /blog/find-b2b-leads-on-reddit, /learn/what-is-an-ideal-customer-profile, /guides/find-decision-makers-on-linkedin,
-  /guides/write-linkedin-outreach-message, /features/linkedin-signals, /features/ai-sdr, /case-studies,
-  /solutions/find-clients-for-a-marketing-agency, /solutions/find-clients-for-an-seo-agency, /solutions, /try-ai,
-  /signal-playbook), 2 external sources, the required Signal | Where | What it means | What to do table, an Intentsly
-  feature-mapping table, a stats strip, one TIP callout, a five-step week-one plan, a ten-minute content audit template
-  and a message card.
-- Sources opened today: contentmarketinginstitute.com B2B benchmark report for 2026 (1,015 B2B marketers, fielded
-  24 Jun to 14 Aug 2025: 40% / 39% / 33% top challenges, 19% increasing agency/outsourcing spend, 76% LinkedIn most
-  effective thought-leadership channel, 95% use AI applications); sparktoro.com 2025 agency survey (14% healthy
-  pipeline, 59% tried outbound, 9% very effective, 33% not effective, 73% LinkedIn, 70% no full-time sales staff,
-  15% partner referrals top driver). Also read for intent and gaps (not cited): sembly.ai, wordstream.com,
-  databox.com, clickup.com. CMI's 2025 report was opened too but not cited.
-- Intentsly facts used: only verified proof.md rows (14 demos in 14 days, 4x reply rate, ~1,000 leads a month per
-  agent, 2 to 4 meetings a week, 12 signals / 8 to ignore, 2 accounts / 30 / 15 limits, Mike Ruiz quote) and
-  brain/stories/dogfooding-14-demos.md. No price stated. Features only from brain/wiki/product.md; Reddit/X
-  described as manual channels.
-- Solutions keywords still queued after this run: 7 (bookkeeping business, UX design agency, email marketing agency,
-  influencer marketing agency, Webflow agency, demand generation agency, app development agency). Above the
-  5-keyword threshold, so none added.
-- Push: the first `git push` was rejected as non-fast-forward although the remote head (3f9810e, confirmed via the
-  GitHub API) was HEAD's parent; a retry 20 seconds later went through (3f9810e..7064422). Nothing was rebased or
-  force-pushed.
-- Live check (about 5 minutes after the push, 13:58 to 14:05 UTC): https://intentsly.com/solutions lists the new
-  page first, and https://intentsly.com/solutions/get-clients-for-a-content-marketing-agency renders with the H1,
-  7 H2s, the four-column signal table and the six-question FAQ. The sitemap could not be checked: WebFetch of
-  https://intentsly.com/sitemap.xml asked for a URL-provenance approval nobody was present to grant, and curl from
-  the shell is refused by the egress proxy (intentsly.com is not an allowed host). Next run: search for the sitemap
-  URL first, or ask Alex to allow intentsly.com in Settings > Capabilities so the shell can fetch it.
-
-## For the founder
-- A real agency customer story (any marketing, content or SEO agency) would replace the "we are not a content
-  agency" framing used on every /solutions agency page. One paragraph with a number the customer approves is enough.
-- The job-post signal is the strongest one on these pages and the product does not monitor it; confirm whether
-  that is on the roadmap so the pages can stop saying "keep it in your own routine".
-- The three blocked drafts (AI consulting, executive coaching, startups outbound) still need first-hand material.
+- Keyword (published): what is a discovery call in sales (learn, fundamentals, lesson, informational, priority 3,
+  difficulty high). First keyword tried.
+  "What Is a Discovery Call in Sales? Definition and Agenda"
+  https://intentsly.com/learn/what-is-a-discovery-call-in-sales
+- Gate: blog_gate.py failed once (meta_description 174 chars, max 160); after a rewrite it passed. One warning on
+  every run: the exact phrase "what is a discovery call in sales" never appears in the body (the opening uses
+  "A discovery call in sales is ..."; the loose match passes). blog_cloud.py sql printed "ready": true first time.
+- Database: one upsert, the generated blog/out/what-is-a-discovery-call-in-sales.sql (19,004 bytes, md5
+  ea2697b5c710bc9f6acd208cb3fe6b43), pasted whole into the Supabase connector. Returned slug
+  what-is-a-discovery-call-in-sales, status = published, published_at 2026-12-03 19:27:06 UTC. No other writes.
+- Page: 2,220 words by the gate's count including table cells (the /learn guidance says 1,000 to 1,800; the gate's
+  hard limits are 1,000 to 4,000), 7 H2, 5 FAQ, 10 internal links (/learn/what-is-lead-qualification,
+  /learn/what-is-a-sales-qualified-lead, /learn/what-is-a-buying-committee-in-b2b-sales, /learn/what-is-a-buying-signal,
+  /learn, /guides/qualify-leads-before-outreach, /features/linkedin-signals, /features/ai-sdr, /case-studies,
+  /signal-playbook), 9 external source links, a four-stage process table, a cold-list vs LinkedIn-signal table, a
+  stats strip, a 30-minute agenda table, a discovery vs demo vs qualification vs cold call table, one WARNING callout,
+  a three-step "this week" list.
+- Sources opened today and cited: gong.io "nailing your sales discovery calls" and "deal-closing discovery call"
+  (519,000+ recorded discovery calls; 11 to 14 questions; 3 to 4 problems; question dispersion; author's
+  correlation caveat); mindtickle.com 4-stats post on its 2024 State of Sales Productivity Report ("thousands of
+  discovery calls recorded"; 36 min average; rep talks 57%; 20 questions asked, 12 answered); blog.hubspot.com
+  discovery-call-questions (20 to 45 min discovery, 2 to 10 min cold calls); cognism.com discovery-calls-101 (15 to
+  30 min; discovery decides the demo); pipeline.zoominfo.com (20 to 30 SMB, up to 60 enterprise; qualification inside
+  discovery); close.com (qualification is a stage within discovery); tldv.io (same); salesforce.com (demo as next
+  step). Opened but not cited: highspot.com. Dropped during the truth pass: HubSpot's secondhand G2 "62% of buyers"
+  figure and Cognism's secondhand SBI "73%" figure (no sample sizes, not primary).
+- Intentsly facts used: verified proof.md rows only (14 qualified demos in 14 days, zero manual outreach, 4x reply
+  rate, 12 signals / 8 to ignore) and brain/stories/dogfooding-14-demos.md. Features only from brain/wiki/product.md
+  (LinkedIn keyword posts, comments, competitor engagement; ICP scoring; AI SDR holds the LinkedIn conversation and
+  sends the Cal.com or Google Calendar link). No price stated. No Reddit/X features claimed.
+- Learn keywords still queued after this run: 6 (account-based marketing, sales pipeline, lead in sales, hot lead,
+  cold lead, intent scoring in b2b sales). Above the 5 threshold, so no new keywords were added.
+- Post-push check: see the commit that follows this one (sitemap and live URL fetched about 4 minutes after the push).
+- For Alex: (1) the discovery-call lesson has no first-hand numbers beyond the 14-demos story; a line such as "our
+  average discovery call from a signal-booked meeting runs N minutes" or "N of our last M demos came from a post the
+  prospect wrote" would give future lessons a real figure to cite; (2) proof.md still has no verified customer count
+  or conversion figure (signal to booked call), which every /learn and /solutions page would use; (3) the Outreach
+  page could not be opened without an approval, so if that source matters, allow the outreach.ai domain.
