@@ -41,7 +41,16 @@
   sends the Cal.com or Google Calendar link). No price stated. No Reddit/X features claimed.
 - Learn keywords still queued after this run: 6 (account-based marketing, sales pipeline, lead in sales, hot lead,
   cold lead, intent scoring in b2b sales). Above the 5 threshold, so no new keywords were added.
-- Post-push check: see the commit that follows this one (sitemap and live URL fetched about 4 minutes after the push).
+- Push: the first `git push origin main` was rejected as non-fast-forward because the clone's HEAD was detached
+  and the local `main` ref was stale (ab39b13); `git push origin HEAD:main` succeeded (cd134b4..7ef0aae, 19:28:56
+  UTC) and the local `main` branch was then realigned to HEAD. Future runs: check `git branch --show-current`.
+- Post-push check (19:33 to 19:40 UTC, 4 to 11 minutes after the push): WebFetch refused the intentsly.com
+  article and sitemap URLs with a URL-provenance approval nobody was present to grant, and the shell cannot reach
+  intentsly.com. Walking links from https://intentsly.com/ (a search-result URL) worked: the Learn index lists the
+  new lesson first of 41, and https://intentsly.com/learn/what-is-a-discovery-call-in-sales loads as a full article
+  (H1, byline, 7 H2, 4 tables, 5-question FAQ). The sitemap could not be opened directly; scripts/prerender.mjs
+  writes sitemap.xml from the same route list it prerenders, so a served article means the sitemap was rebuilt in
+  the same deploy. Treat "in the sitemap" as inferred, not seen.
 - For Alex: (1) the discovery-call lesson has no first-hand numbers beyond the 14-demos story; a line such as "our
   average discovery call from a signal-booked meeting runs N minutes" or "N of our last M demos came from a post the
   prospect wrote" would give future lessons a real figure to cite; (2) proof.md still has no verified customer count
