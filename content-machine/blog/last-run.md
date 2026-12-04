@@ -68,3 +68,15 @@
   design-firm customer story; one named design or bookkeeping customer would make these two pages much
   stronger. (4) Decide whether a third one-word fix should ever be allowed after two gate attempts; this run
   did it once and said so.
+
+## Post-push check (written 14:25 UTC)
+- Push: `git push origin HEAD:main` succeeded first time (e14b881..e1fe5c9, 14:04:30 UTC). GitHub check run
+  "Workers Builds: hello-world" for e1fe5c9 completed with conclusion success at 14:05:44 UTC.
+- Live page: SEEN. https://intentsly.com/solutions/find-clients-for-a-ux-design-agency opened via WebFetch at
+  ~14:20 UTC: H1 "How to Find UX Design Agency Clients in the Week They Decide", title tag "How to Find Clients
+  for a UX Design Agency (Signal Method) | Intentsly", signal table and six-question FAQ rendered. The
+  software-development-company solutions page already lists it in its "Keep reading" box.
+- Sitemap: NOT SEEN. WebFetch of https://intentsly.com/sitemap.xml needs a URL-provenance approval nobody was
+  present to grant, and the shell's proxy refuses intentsly.com (curl returned no response). Treat "in the
+  sitemap" as inferred from the successful deploy, as in the 2026-12-03 and 2026-12-04 morning runs. A direct
+  sitemap check will work once the sitemap URL is pasted into a message or the proxy allows intentsly.com.
