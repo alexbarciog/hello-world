@@ -2320,8 +2320,8 @@
    "intent": "commercial",
    "difficulty": "low",
    "priority": 1,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "search-linkedin-posts-by-keyword-to-find-leads",
    "monthly_volume": null,
    "section": "guides"
   },
