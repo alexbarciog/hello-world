@@ -35,7 +35,12 @@
 - Keywords: 5 `learn` keywords still queued (what is a sales pipeline, what is a lead in sales, what is a hot
   lead in sales, what is a cold lead in sales, what is intent scoring in b2b sales). Not fewer than 5, so no
   new keywords were added this run.
-- Live check: see the run report (sitemap and page fetched about 4 minutes after the push).
+- Live check: NOT COMPLETED. Pushed at 19:22:53 UTC (3024ca4). Four minutes later WebFetch refused both
+  https://intentsly.com/learn/what-is-account-based-marketing and https://intentsly.com/sitemap.xml with a
+  URL-provenance approval that nobody was present to grant, curl from the shell was blocked by the proxy
+  allowlist (403), and no GitHub Actions run or deployment is attached to the commit. The database row is
+  published and the push landed, so the page should be live once the site redeploys; Alex should open the
+  URL once to confirm.
 
 ## For Alex
 - The three "...business" solutions drafts (bookkeeping, AI consulting, executive coaching) are still
