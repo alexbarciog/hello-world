@@ -42,7 +42,15 @@
   example values; the rest is UI knowledge. If Alex sees a different filter list on his account, the table in
   Step 3 is the place to correct.
 - Guides keywords still queued after this run: 12. Above the 5 threshold, so no new keywords were added.
-- Post-push check: see the follow-up commit or the report.
+- Push: `git push origin main` was rejected as "behind its remote counterpart" even though origin/main (be0fadb) was
+  the parent of the new commit; `git push origin HEAD:main` succeeded (be0fadb..b7592f7, 08:38:12 UTC), the same
+  quirk as the 2026-12-03 run.
+- Post-push check (08:42 to 09:05 UTC): WebFetch refused the intentsly.com sitemap and article URLs, the homepage
+  and a case-study URL with a URL-provenance approval nobody was present to grant, and the shell's proxy returns
+  403 for intentsly.com, so the live page and sitemap could not be opened from this session. What could be
+  checked: the GitHub check run "Workers Builds: hello-world" for commit b7592f7 completed with conclusion
+  success at 08:38:57 UTC (Cloudflare build 5e2b4575), and the database row is status = published. Treat "live"
+  and "in the sitemap" as inferred from a successful deploy, not seen.
 - For Alex: (1) this guide would be stronger with one real number from the product, e.g. how many keyword-post
   signals an average agent finds per week, or which three intent phrases produce the most meetings across
   customers; (2) proof.md still has no verified customer count or signal-to-meeting conversion figure; (3) the
