@@ -48,3 +48,9 @@
   vendor examples; (2) confirmation of whether "job change" / profile-change signals are a live feature, since
   product.md does not list them and the lesson had to leave them out of the Intentsly sentence; (3) the
   kw_in fix in scripts/blog_gate.py so the four blocked drafts can go out.
+- Post-push check (19:33 to 19:45 UTC): push landed on origin/main at 53a97fd (19:29 UTC). The live page and
+  the sitemap could NOT be verified from this session: WebFetch refused https://intentsly.com/learn/what-is-a-sales-pipeline
+  and https://intentsly.com/sitemap.xml because nobody was present to approve the URL, the shell cannot reach
+  intentsly.com (proxy allowlist), and the /learn index WebFetch returned was a cached copy from 2026-12-03
+  (41 lessons), so it says nothing about today's deploy. The database row is published and the commit is on
+  main, so the page should appear once the deploy finishes; Alex should open the URL once to confirm.
