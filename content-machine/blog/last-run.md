@@ -1,54 +1,54 @@
-# Last run: 2026-12-04 (learn task; fired ~19:05 UTC, 21:05 Bucharest)
+# Last run: 2026-12-05 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
 
 - Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
-  exposed as a tool in this session, so `git pull origin main` was run (ac63119, already up to date, on branch
+  exposed as a tool in this session, so `git pull origin main` was run (74c34a0, already up to date, on branch
   main). The lowercase "supabase" connector failed with a proxy tunnel error at session start; the "Supabase"
   connector connected and was used. Web search and WebFetch worked for every page opened.
 - Drafts in progress: all four existing drafts carry a `blocked:` line (AI consulting, executive coaching,
   bookkeeping, startups outbound guide), so none was resumed.
-- Keyword (PUBLISHED): what is account-based marketing (learn, fundamentals, lesson, informational,
-  priority 3, difficulty high).
-  "What Is Account-Based Marketing (ABM)? Tiers, Cost and Fit"
-  https://intentsly.com/learn/what-is-account-based-marketing
-- Research: Salesforce ABM guide (updated 2026-10-02; its ROI figures carry no source, so none were used),
-  Wikipedia, TechTarget (Essex, 2023), LinkedIn Marketing Solutions glossary, Ahrefs beginner's guide,
-  MarTech small-team guide. Brief at blog/briefs/what-is-account-based-marketing.md. Figures used: the 2022
-  Momentum ITSMA / ABM Leadership Alliance survey (28% of budgets, 77% revenue growth) via TechTarget;
-  Gartner's 10-to-15-account pilot via TechTarget; tier sizes and tool costs via Ahrefs; one-to-few as the
-  small-team tier via MarTech; Bev Burgess / 2003 / ITSMA via Wikipedia. Every figure links to the page it
-  came from in the same paragraph or table row.
-- Gate: passed first time (blog_gate: 2,370 words by its count, 9 H2, 6 FAQ, 11 internal links, 6 external
-  links, no warnings). One truth-pass edit after that (one-to-one tier size changed from "5 to 10, often
-  fewer" to "1 to 10 at a time" with both sources named). blog_cloud.py sql printed "ready": true (2,372
-  words). Title similarity to the account-based-prospecting lesson checked at 0.707 (limit 0.75).
-- Database: one upsert, the generated blog/out/what-is-account-based-marketing.sql (21,310 bytes, md5
-  8faefb6d14ab930a4356d563bcd3b80f), pasted whole into the Supabase connector. Returned slug
-  what-is-account-based-marketing, status = published, published_at 2026-12-04 19:22:06 UTC. No other writes.
-- Page shape (per page-write.md /learn): summary box, bold one-sentence definition, "in plain terms",
-  "Why does it matter" with a labelled hypothetical (Ledgerline, credit unions), three-tier table with a
-  source column, NOTE on Burgess's five types, ABM vs ABP vs ABS vs inbound vs lead-based table, cost and
-  who should not do it, four-stage loop as steps, one contextual Intentsly sentence at the signal step,
-  first-hand note from the 14-demos story with its limits stated, "this week" three actions, TIP, related
-  lessons (account-based prospecting, ICP, intent data), Learn index, FAQ x6. CTA: /signal-playbook.
-  Intentsly facts used: 14 qualified demos in 14 days (verified), keyword-post and competitor-engagement
-  monitoring with ICP scoring (product.md), 12 signals / 8 to ignore (verified). No price stated.
-- Keywords: 5 `learn` keywords still queued (what is a sales pipeline, what is a lead in sales, what is a hot
-  lead in sales, what is a cold lead in sales, what is intent scoring in b2b sales). Not fewer than 5, so no
-  new keywords were added this run.
-- Live check: NOT COMPLETED. Pushed at 19:22:53 UTC (3024ca4). Four minutes later WebFetch refused both
-  https://intentsly.com/learn/what-is-account-based-marketing and https://intentsly.com/sitemap.xml with a
-  URL-provenance approval that nobody was present to grant, curl from the shell was blocked by the proxy
-  allowlist (403), and no GitHub Actions run or deployment is attached to the commit. The database row is
-  published and the push landed, so the page should be live once the site redeploys; Alex should open the
-  URL once to confirm.
+- Keyword (PUBLISHED): how to get clients for an email marketing agency (solutions, find-customers, landing,
+  commercial, priority 3, difficulty medium).
+  "How to Get Email Marketing Agency Clients: 6 Switch Signals"
+  https://intentsly.com/solutions/get-clients-for-an-email-marketing-agency
+- Research: ClickUp template page (a product landing with no tactics), Brevo (the freelancer article now
+  redirects to the blog index), MailerLite freelance email marketing guide (2026-05-26), EmailOctopus (2022),
+  Constant Contact 15 steps, Benchmark Email 20 ways. Brief at blog/briefs/get-clients-for-an-email-marketing-agency.md.
+  Figures used, all from pages opened today and linked in the same paragraph or stats line: Sinch Mailgun 2026
+  Email Impact Report via Mailjet (46% can measure promotional ROI, 43% budget constraints, 31% plan to
+  increase investment, 79% use or plan AI, 23% of AI users say it has not helped); Litmus 2025 State of Email
+  (21% of marketing leaders do not measure ROI); SparkToro 2025 agency survey (59% tried outbound, 9% very
+  effective, 33% not effective, 14% healthy pipeline, 70% no full-time sales, 73% LinkedIn, 15% partner
+  referrals); MailerLite's own statement that cold email breaks its anti-spam policy.
+- Gate: first run failed on three items (meta_description 163 chars, opening paragraph 94 words, an unsourced
+  "25%" inside an example question in the signal table). All three fixed in one pass; second run passed
+  (2,897 words by its count, 7 H2, 6 FAQ, 15 internal links, 4 external links, no warnings). blog_cloud.py sql
+  printed "ready": true. Title similarity to the content marketing agency page checked at 0.706 (limit 0.75).
+- Database: one upsert, the generated blog/out/get-clients-for-an-email-marketing-agency.sql (25,390 bytes,
+  md5 0f5a494430d612acaf7bd72ebf65e32e), pasted whole into the Supabase connector. Returned slug
+  get-clients-for-an-email-marketing-agency, status = published, published_at 2026-12-05 13:47:15 UTC. No
+  other writes.
+- Page shape (per page-write.md /solutions): summary box, answer paragraph, "why advice stalls" with sourced
+  numbers and a stats strip, six-signal table (Signal | Where | What it means | What to do) with LinkedIn
+  Posts-tab and Jobs-tab searches, list-subscription qualifier, Reddit/X as manual channels, TIP, week-one
+  plan as steps, ten-minute email teardown checklist, message card for the platform-switch post, "How
+  Intentsly does this" table mapping signals to product.md features with the limits stated (2 accounts, 30/30
+  caps, 15 recommended, LinkedIn messages only, no email), 14-demos story, October 2026 customer figures,
+  GrowthLab quote, three honest alternatives (referrals, platform partner directories, own newsletter), FAQ x6.
+  CTA: /try-ai and /signal-playbook. No price stated. Reddit/X not presented as features.
+- Keywords: 4 `solutions` keywords were left queued after this publish (fewer than 5), so 8 were added per
+  skills/blog-keywords.md, each searched today with who-ranks recorded: shopify agency, hubspot agency,
+  growth marketing agency, cro agency, revops consulting firm, management consulting firm, podcast production
+  agency, sales consulting firm. 12 `solutions` keywords now queued. Next up by the script's order: how to
+  get clients for a hubspot agency.
+- Live check: see the post-push section below (added after the four-minute wait).
 
 ## For Alex
 - The three "...business" solutions drafts (bookkeeping, AI consulting, executive coaching) are still
   blocked by the gate's kw_in stripping every trailing "s" from "business". A one-character fix in
   scripts/blog_gate.py (strip one "s", not all) would release all three; this task is not allowed to edit
   scripts/.
-- The learn queue is down to 5. Next learn run that publishes will drop it to 4 and trigger a keyword
-  top-up per skills/blog-keywords.md; if there are terms you want covered, add them to blog/keywords.json
-  with section "learn" and type "lesson".
-- First-hand material would lift these lessons: any customer who runs a named-account list alongside
-  Intentsly signals, or your own view on whether Intentsly customers should keep a target account list.
+- First-hand material that would lift the agency solution pages: one customer who is an agency (any kind)
+  and the signals they monitor, or a sentence from you on which keyword posts your own agents watch. Every
+  agency page currently leans on the same 14-demos story.
+- The 2026-12-04 learn run could not confirm its page was live; if you have not yet, open
+  https://intentsly.com/learn/what-is-account-based-marketing once.
