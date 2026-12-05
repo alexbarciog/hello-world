@@ -1989,8 +1989,8 @@
    "intent": "informational",
    "difficulty": "high",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "what-is-a-sales-pipeline",
    "monthly_volume": null
   },
   {
@@ -2628,6 +2628,110 @@
    "slug": null,
    "monthly_volume": null,
    "who_ranks": "HubSpot blog, Entrepreneur, ClickUp, Constant Contact, Salesmate, Upwork, MBO Partners, OnePageCRM (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is sales velocity",
+   "section": "learn",
+   "cluster": "fundamentals",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "high",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "Shopify, Salesforce (several locales), HubSpot, monday.com, Pipedrive (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is a sales cycle",
+   "section": "learn",
+   "cluster": "fundamentals",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "high",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "Salesforce glossary and blog in every locale fills the first page (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is pipeline coverage in sales",
+   "section": "learn",
+   "cluster": "fundamentals",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "medium",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "HubSpot glossary, monday.com, Outreach, GitLab handbook, DealHub, Clari, Mindtickle, Clay glossary, Scratchpad (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is win rate in sales",
+   "section": "learn",
+   "cluster": "fundamentals",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "high",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "Salesforce, Zendesk, HubSpot, Gong, LogRocket, Bullhorn glossary, Qwilr, Klipfolio, RAIN Group (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is lead nurturing in b2b sales",
+   "section": "learn",
+   "cluster": "fundamentals",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "high",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "Shopify, Oracle, Adobe, G2 Learn, IBM, Lucid, Crunchbase, Leadfeeder, Salesmate (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is a sales sequence",
+   "section": "learn",
+   "cluster": "outbound",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "medium",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "Chron, RingDNA/Revenue.io glossary, HubSpot, Freshworks, Microsoft Learn (Dynamics), DealHub, Clay, Close, Reply.io, Highspot (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is a sales playbook",
+   "section": "learn",
+   "cluster": "fundamentals",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "high",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "Shopify, Salesforce (several locales), Oracle docs, Highspot community (checked 2026-12-05)"
+  },
+  {
+   "keyword": "what is an engagement signal in sales",
+   "section": "learn",
+   "cluster": "signal-selling",
+   "type": "lesson",
+   "intent": "informational",
+   "difficulty": "low",
+   "priority": 3,
+   "status": "queued",
+   "slug": null,
+   "monthly_volume": null,
+   "who_ranks": "Mindtickle, GetAccept, Saber glossary, Salesloft, Waymark, Databar, Komo glossary, Kwanzoo glossary, PromiseClick glossary (checked 2026-12-05)"
   }
  ]
 }

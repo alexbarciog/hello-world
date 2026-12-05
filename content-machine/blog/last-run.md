@@ -1,60 +1,50 @@
-# Last run: 2026-12-05 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
+# Last run: 2026-12-05 (learn task; fired ~19:10 UTC, 21:10 Bucharest)
 
 - Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
-  exposed as a tool in this session, so `git pull origin main` was run (74c34a0, already up to date, on branch
+  exposed as a tool in this session, so `git pull origin main` was run (f211de3, already up to date, on branch
   main). The lowercase "supabase" connector failed with a proxy tunnel error at session start; the "Supabase"
-  connector connected and was used. Web search and WebFetch worked for every page opened.
+  connector connected and was used. Web search and WebFetch worked for every page opened except
+  salesforce.com/blog/sales-pipeline/ (client error) and shopify.com (not fetched).
 - Drafts in progress: all four existing drafts carry a `blocked:` line (AI consulting, executive coaching,
-  bookkeeping, startups outbound guide), so none was resumed.
-- Keyword (PUBLISHED): how to get clients for an email marketing agency (solutions, find-customers, landing,
-  commercial, priority 3, difficulty medium).
-  "How to Get Email Marketing Agency Clients: 6 Switch Signals"
-  https://intentsly.com/solutions/get-clients-for-an-email-marketing-agency
-- Research: ClickUp template page (a product landing with no tactics), Brevo (the freelancer article now
-  redirects to the blog index), MailerLite freelance email marketing guide (2026-05-26), EmailOctopus (2022),
-  Constant Contact 15 steps, Benchmark Email 20 ways. Brief at blog/briefs/get-clients-for-an-email-marketing-agency.md.
-  Figures used, all from pages opened today and linked in the same paragraph or stats line: Sinch Mailgun 2026
-  Email Impact Report via Mailjet (46% can measure promotional ROI, 43% budget constraints, 31% plan to
-  increase investment, 79% use or plan AI, 23% of AI users say it has not helped); Litmus 2025 State of Email
-  (21% of marketing leaders do not measure ROI); SparkToro 2025 agency survey (59% tried outbound, 9% very
-  effective, 33% not effective, 14% healthy pipeline, 70% no full-time sales, 73% LinkedIn, 15% partner
-  referrals); MailerLite's own statement that cold email breaks its anti-spam policy.
-- Gate: first run failed on three items (meta_description 163 chars, opening paragraph 94 words, an unsourced
-  "25%" inside an example question in the signal table). All three fixed in one pass; second run passed
-  (2,897 words by its count, 7 H2, 6 FAQ, 15 internal links, 4 external links, no warnings). blog_cloud.py sql
-  printed "ready": true. Title similarity to the content marketing agency page checked at 0.706 (limit 0.75).
-- Database: one upsert, the generated blog/out/get-clients-for-an-email-marketing-agency.sql (25,390 bytes,
-  md5 0f5a494430d612acaf7bd72ebf65e32e), pasted whole into the Supabase connector. Returned slug
-  get-clients-for-an-email-marketing-agency, status = published, published_at 2026-12-05 13:47:15 UTC. No
-  other writes.
-- Page shape (per page-write.md /solutions): summary box, answer paragraph, "why advice stalls" with sourced
-  numbers and a stats strip, six-signal table (Signal | Where | What it means | What to do) with LinkedIn
-  Posts-tab and Jobs-tab searches, list-subscription qualifier, Reddit/X as manual channels, TIP, week-one
-  plan as steps, ten-minute email teardown checklist, message card for the platform-switch post, "How
-  Intentsly does this" table mapping signals to product.md features with the limits stated (2 accounts, 30/30
-  caps, 15 recommended, LinkedIn messages only, no email), 14-demos story, October 2026 customer figures,
-  GrowthLab quote, three honest alternatives (referrals, platform partner directories, own newsletter), FAQ x6.
-  CTA: /try-ai and /signal-playbook. No price stated. Reddit/X not presented as features.
-- Keywords: 4 `solutions` keywords were left queued after this publish (fewer than 5), so 8 were added per
-  skills/blog-keywords.md, each searched today with who-ranks recorded: shopify agency, hubspot agency,
-  growth marketing agency, cro agency, revops consulting firm, management consulting firm, podcast production
-  agency, sales consulting firm. 12 `solutions` keywords now queued. Next up by the script's order: how to
-  get clients for a hubspot agency.
-- Live check: NOT COMPLETED. The first push was rejected because the clone was on a detached HEAD one commit
-  ahead of origin/main; pushed with `git push origin HEAD:main` at 13:48:50 UTC (7369993) and realigned the
-  local main branch. Four minutes later WebFetch refused both
-  https://intentsly.com/solutions/get-clients-for-an-email-marketing-agency and https://intentsly.com/sitemap.xml
-  with a URL-provenance approval that nobody was present to grant (same as the 2026-12-04 run), and a single
-  curl from the shell was blocked by the proxy allowlist. The database row is published and the push landed,
-  so the page should be live once the site redeploys; Alex should open the URL once to confirm.
-
-## For Alex
-- The three "...business" solutions drafts (bookkeeping, AI consulting, executive coaching) are still
-  blocked by the gate's kw_in stripping every trailing "s" from "business". A one-character fix in
-  scripts/blog_gate.py (strip one "s", not all) would release all three; this task is not allowed to edit
-  scripts/.
-- First-hand material that would lift the agency solution pages: one customer who is an agency (any kind)
-  and the signals they monitor, or a sentence from you on which keyword posts your own agents watch. Every
-  agency page currently leans on the same 14-demos story.
-- The 2026-12-04 learn run could not confirm its page was live; if you have not yet, open
-  https://intentsly.com/learn/what-is-account-based-marketing once.
+  bookkeeping, startups outbound guide), so none was resumed. They are still waiting on the `kw_in` fix in
+  scripts/blog_gate.py (strips every trailing "s"), which this task is not allowed to make.
+- Keyword (PUBLISHED): what is a sales pipeline (learn, fundamentals, lesson, informational, priority 3,
+  difficulty high).
+  "What Is a Sales Pipeline? Stages, Exit Criteria and Coverage"
+  https://intentsly.com/learn/what-is-a-sales-pipeline
+- Research: IBM Think (updated Mar 2026), TechTarget (Sep 2024), Salesforce EU article (modified Oct 2026),
+  Nutshell pipeline vs funnel (updated Oct 2026), lemlist (updated Sep 2026), Jason Jordan's pipeline coverage
+  post on the Salesforce blog (Apr 2023), Storm Ventures GTM Metric #1 (2016), Salesforce State of Sales 5th
+  edition news page (Dec 2022), CustomerZone360 write-up of the Vantage Point / Sales Management Association
+  62-company survey (2015). Brief at blog/briefs/what-is-a-sales-pipeline.md.
+  Figures used, all from pages opened today and linked in the same paragraph or stats line: 28% of a rep's week
+  spent selling (Salesforce, 7,775 respondents); 44% ineffective at pipeline management, 18% higher growth with
+  a formal sales process, 11% with 3+ hours a month of pipeline management (Vantage Point survey, with its age
+  and sample stated); coverage formula and the 3x / 33% / 10x figures (Salesforce blog); 3x at 33% on 90-day
+  deals and 5x at 20% (Storm Ventures). Intentsly facts: 14 demos in 14 days and 4x reply rate (case study),
+  the 30/30/15 caps and 2 accounts, the playbook's 12 and 8. No price. Features named are only those in
+  product.md (keyword posts, post engagement, competitor followers, ICP scoring, AI SDR on LinkedIn).
+- Gate: first run failed on three items (meta_description 161 chars, opening paragraph 97 words, "33%" and
+  "3x" in a FAQ answer and the summary box without a link in the same paragraph). Fixed in one pass, one FAQ
+  dropped to keep the lesson near the /learn length; second run passed (2,125 words by the gate's count,
+  about 1,880 words of prose, 7 H2, 4 FAQ, 10 internal links, 8 external links, no warnings).
+  Title similarity to every published title stayed under the 0.75 limit. blog_cloud.py sql printed
+  "ready": true.
+- Database: one upsert, the generated blog/out/what-is-a-sales-pipeline.sql (18,097 bytes, md5
+  6b0963f7db02336361fd79a829dba59a), run unchanged through the Supabase connector. Returned slug
+  what-is-a-sales-pipeline, status = published, published_at 2026-12-05 19:27:22 UTC. No other writes.
+- Page shape (per page-write.md /learn): summary box, bold one-sentence definition, "Why does it matter" with
+  sourced numbers, a stats strip and a labelled hypothetical (Harbourline Payroll), "How does it work" with a
+  five-stage sheet (enters when | exit criterion | typical stall), an entry-rule H3 with the one contextual
+  Intentsly sentence and the 14-demos example with its limits, a TIP, "How do you measure" with the coverage
+  maths, pipeline vs funnel vs process vs forecast table, "this week" steps, related lessons, playbook CTA, FAQ.
+- Keywords: 4 `learn` keywords were left queued after this publish (fewer than 5), so 8 were added per
+  skills/blog-keywords.md, each searched today with who-ranks recorded: sales velocity, sales cycle, pipeline
+  coverage, win rate, lead nurturing in b2b, sales sequence, sales playbook, engagement signal in sales.
+  "what is a sales play" was searched and skipped (results are all about playbooks). 12 `learn` keywords now
+  queued; next up: what is a lead in sales.
+- For Alex to supply: (1) a real pipeline example from an Intentsly customer or from our own CRM (stage
+  counts, win rate, cycle length) so the coverage section can show the formula on real numbers instead of
+  vendor examples; (2) confirmation of whether "job change" / profile-change signals are a live feature, since
+  product.md does not list them and the lesson had to leave them out of the Intentsly sentence; (3) the
+  kw_in fix in scripts/blog_gate.py so the four blocked drafts can go out.
