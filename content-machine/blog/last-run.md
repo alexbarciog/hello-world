@@ -51,4 +51,13 @@
   HubSpot integration actually syncs (contacts, deals, signals as notes?) so the integration row can be
   specific instead of "land in the portal"; (3) the kw_in fix in scripts/blog_gate.py so the four blocked
   drafts can go out.
-- Post-push check: see the end of this file (written after the 4-minute wait).
+- Post-push check (13:59 to 14:10 UTC): the first `git push origin main` was rejected because the clone sat on
+  a detached HEAD with a stale local `main` (ac63119); the commit was pushed with `git push origin HEAD:main`
+  and landed on origin/main at b81731b (13:58 UTC), local main realigned. After the 4-minute wait the live
+  page and the sitemap could NOT be verified from this session, same as the 2026-12-05 run: WebFetch refused
+  https://intentsly.com/solutions/get-clients-for-a-hubspot-agency and https://intentsly.com/sitemap.xml
+  because nobody was present to approve the URL, a web search did not return either URL, and the shell
+  cannot reach intentsly.com (proxy CONNECT 403). The database row is published and the commit is on main, so
+  the page should appear once the deploy finishes; Alex should open the URL once to confirm. If this keeps
+  happening, adding intentsly.com to the task's allowed fetch list (or pre-approving those two URLs) would let
+  the check run unattended.
