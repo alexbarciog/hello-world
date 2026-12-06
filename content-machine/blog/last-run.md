@@ -36,7 +36,10 @@
   what-is-an-engagement-signal-in-sales, status = published, published_at 2026-12-06 19:21:57 UTC. No other
   writes.
 - Queue: 11 `learn` keywords still queued (next: what is pipeline coverage in sales). No new keywords added.
-- Live check: see the run report (checked about 4 minutes after the push).
+- Live check: NOT VERIFIED. Four minutes after the push (c42a0fa, 19:22 UTC) WebFetch asked for a permission
+  for intentsly.com that nobody was present to grant (same as the 2026-12-06 solutions run), and the shell
+  cannot reach intentsly.com through the proxy. The database row is published and the push went through, so
+  the page should be at the URL above and in the sitemap after the redeploy; please open both once.
 - For the founder: (1) the four blocked drafts need the one-line `kw_in` fix in scripts/blog_gate.py, which
   these tasks may not touch; (2) a first-hand figure on engagement signals would make this lesson and the
   competitor-engager guides stronger, for example the share of Intentsly's booked meetings that started
