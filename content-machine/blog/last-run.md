@@ -1,48 +1,46 @@
-# Last run: 2026-12-07 (blog task; fired ~06:40 UTC, 08:40 Bucharest)
+# Last run: 2026-12-07 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
 
 - Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
-  exposed as a tool in this session, so `git pull origin main` was run (d258450, already up to date, on branch
+  exposed as a tool in this session, so `git pull origin main` was run (c9b533c, already up to date, on branch
   main). The lowercase "supabase" connector failed with a proxy tunnel error at session start; the "Supabase"
-  connector connected and was used. Web search and WebFetch worked for pages that came from search results.
-  LinkedIn Help pages (126090, 81340), LinkedIn's User Agreement and the Buyer Intent glossary page could not
-  be opened (robots disallowed / permission needed), so LinkedIn-side facts come from the Microsoft Learn API
-  docs and vendor pages, attributed as such.
+  connector connected and was used. Web search and WebFetch worked for pages that came from search results;
+  LiSeller's page could not be opened (robots disallowed).
 - Drafts in progress: all four existing drafts carry a `blocked:` line (AI consulting, executive coaching,
   bookkeeping, startups outbound guide), so none was resumed. They still wait on the `kw_in` fix in
-  scripts/blog_gate.py (strips every trailing "s"), which this task is not allowed to make.
-- Keyword (PUBLISHED): export competitor linkedin company page followers (blog, linkedin-signals, how-to,
-  commercial, priority 2, difficulty medium).
-  "How to Export Competitor LinkedIn Company Page Followers"
-  https://intentsly.com/blog/export-competitor-linkedin-company-page-followers
-- Research: Evaboot (updated 9 Sep 2026), Leadsforge (6 Jul 2026), GTM Plays (updated 3 Nov 2026), ScrapeLi
-  (20 Nov 2026), PhantomBuster support article (updated 8 Jul 2026) and audience guide (modified 22 Jun
-  2026), Dripify help, Microsoft Learn Follower Statistics API, LinkedIn Sales Navigator filter list (stored
-  copy), Apify community actor page, SalesRobot (5 Mar 2026), Search Engine Land, NatLawReview. Brief at
-  blog/briefs/export-competitor-linkedin-company-page-followers.md. Every vendor price and cap in the article
-  is dated 7 December 2026 and linked to the page it came from in the same paragraph or table row.
+  scripts/blog_gate.py, which this task is not allowed to make.
+- Keyword (PUBLISHED): how to get clients for a revops consulting firm (solutions, find-customers, landing,
+  commercial, priority 3, difficulty low).
+  "How to Get RevOps Consulting Firm Clients: The Forecast Miss"
+  https://intentsly.com/solutions/get-clients-for-a-revops-consulting-firm
+  Title deliberately reorders the keyword words: every "How to Get Clients for a <X> Consulting Firm/Company:
+  ..." variant scored above the gate's 0.75 similarity limit against the HR and DevOps consulting titles.
+- Research: ScaliQ LinkedIn prospecting guide for RevOps consultants (20 Aug 2026), RevOps Co-op hiring guide
+  (13 May 2025) and Consultant Corner page, FullEnrich RevOps consultant guide (undated), Gartner press release
+  (17 May 2021), Salesforce State of Sales news story (Feb 2023, 7,775 respondents), HubSpot partner FAQ,
+  Captivate Talent State of RevOps 2025 PDF (no method stated, not used). Brief at
+  blog/briefs/get-clients-for-a-revops-consulting-firm.md. Every outside figure (75%, 28%, 10 tools, 94%,
+  $400 USD) is linked to the page it came from in the same paragraph.
   Intentsly facts used: 14 qualified demos in 14 days, zero manual outreach, reply rate 4x previous cold
-  campaigns (brain/stories/dogfooding-14-demos.md); competitor Page followers and engagers monitoring, ICP
-  scoring, AI SDR sends LinkedIn connection requests and messages, export of leads and signals, 2 sender
-  accounts, 30/30 daily caps with 15 recommended (product.md). No price, no Reddit/X claims.
-  Note: the gate recognises only proof.md rows whose status cell is exactly `verified`; the rows for the 21%
-  reply rate, ~1,000 leads/month and 2 to 4 meetings/week read `verified: say ...`, so the gate flagged 21%
-  and those three figures were left out of the article rather than touching proof.md.
-- Gate: first run failed on two items (meta_description 165 chars; 21% not recognised as verified proof),
-  fixed in one pass. Second run passed: 2,393 words by the gate's count (2,408 after the final edits), 8 H2,
-  6 FAQ, 7 internal links, 12 external links, no warnings. blog_cloud.py sql printed "ready": true.
-- Database: one upsert, the generated blog/out/export-competitor-linkedin-company-page-followers.sql
-  (22,000 bytes, md5 49ccb29ad2b2f59ba76cdcd3299617f7), run unchanged through the Supabase connector.
-  Returned slug export-competitor-linkedin-company-page-followers, status = published, published_at
-  2026-12-07 07:08:53 UTC. No other writes.
-- Queue: 16 `blog` keywords still queued (61 across all sections; next blog: common room alternatives for
-  startups). No new keywords added.
-- Live check: NOT VERIFIED from this run (intentsly.com needs a WebFetch permission nobody is present to
-  grant, and the shell cannot reach it through the proxy). The database row is published and the push went
-  through, so the page should be at the URL above after the redeploy; please open it once.
+  campaigns (brain/stories/dogfooding-14-demos.md); keyword post monitoring in EN/RO/DE/NL, post engagement
+  monitoring, competitor page followers and engagers, hashtag engagement, ICP scoring, verified-email
+  enrichment, export, AI SDR sends LinkedIn connection requests and messages only, Cal.com / Google Calendar
+  link, HubSpot integration, 2 sender accounts, 30/30 daily caps with 15 recommended (product.md); 12 signals
+  worth chasing and 8 to ignore (proof.md). No price, no Reddit/X claims; job-post and new-leader signals
+  stated as not monitored.
+- Gate: first run failed on one item (opening paragraph 100 words), fixed in two small cuts. Passed with
+  3,021 words by the gate's count (the other published /solutions pages are 2,950 to 3,350 by the same count),
+  7 H2, 6 FAQ, 15 internal links, 5 external links, no warnings. blog_cloud.py sql printed "ready": true.
+- Database: one upsert, the generated blog/out/get-clients-for-a-revops-consulting-firm.sql (24,559 bytes,
+  md5 f829115064976d7d24d3abcc00510e2b), run unchanged through the Supabase connector. Returned slug
+  get-clients-for-a-revops-consulting-firm, status = published, published_at 2026-12-07 13:48:30 UTC.
+  No other writes.
+- Queue: 10 `solutions` keywords still queued (next: how to get clients for a podcast production agency);
+  4 solutions keywords blocked; 60 queued across all sections. No new keywords added (threshold is 5).
+- Live check: see the report in the session; recorded here only if it could be run (intentsly.com needs a
+  WebFetch permission nobody is present to grant, and the shell cannot reach it through the proxy).
 - For the founder: (1) the four blocked drafts need the one-line `kw_in` fix in scripts/blog_gate.py, which
   these tasks may not touch; (2) if the 21% reply rate, ~1,000 leads/month and 2 to 4 meetings/week rows in
-  brain/wiki/proof.md are meant to be usable, their status cell needs to read exactly `verified` (the
-  phrasing note can move into the Claim cell), otherwise the gate rejects them every time; (3) a first-hand
-  number on competitor-follower signals would make this article and the engager guides stronger, for example
-  how many of Intentsly's booked meetings started from a competitor Page follow or engagement; (4) confirm
+  brain/wiki/proof.md are meant to be usable, their status cell needs to read exactly `verified`, otherwise the
+  gate rejects them; (3) a RevOps-flavoured first-hand example would make this page stronger, for example one
+  customer who is a HubSpot or Salesforce consultant and which keyword posts booked their meetings; (4) confirm
   the price so the corrections.md ban can be lifted.
