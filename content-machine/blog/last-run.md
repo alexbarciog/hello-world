@@ -36,8 +36,12 @@
   No other writes.
 - Queue: 10 `solutions` keywords still queued (next: how to get clients for a podcast production agency);
   4 solutions keywords blocked; 60 queued across all sections. No new keywords added (threshold is 5).
-- Live check: see the report in the session; recorded here only if it could be run (intentsly.com needs a
-  WebFetch permission nobody is present to grant, and the shell cannot reach it through the proxy).
+- Push: first push was rejected as non-fast-forward although origin/main was the parent commit (shallow
+  clone); after `git fetch --depth=20 origin main` the push went through (c9b533c..b99f8a8) at 13:49 UTC.
+- Live check (13:58 UTC, 9 minutes after the push): NOT VERIFIED from this run. WebFetch of the page needs a
+  permission nobody was present to grant (request withdrawn), and the shell cannot reach intentsly.com
+  through the proxy (curl returned no response). The database row is published and the push went through,
+  so the page should be at the URL above and in the sitemap after the redeploy; please open it once.
 - For the founder: (1) the four blocked drafts need the one-line `kw_in` fix in scripts/blog_gate.py, which
   these tasks may not touch; (2) if the 21% reply rate, ~1,000 leads/month and 2 to 4 meetings/week rows in
   brain/wiki/proof.md are meant to be usable, their status cell needs to read exactly `verified`, otherwise the
