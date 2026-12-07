@@ -37,7 +37,12 @@
 - Queue: 10 `learn` keywords still queued (next: what is a lead in sales, what is a hot lead in sales, what is
   a cold lead in sales); 45 learn published; 59 queued across all sections. No new keywords added (threshold
   is 5).
-- Live check: see the section below, written after the push.
+- Push: fb894ea..438572e to main at 19:31 UTC, after `git fetch --depth=20 origin main` (shallow clone).
+- Live check (19:36 to 19:41 UTC, 5 to 10 minutes after the push): NOT VERIFIED from this run. WebFetch of
+  the sitemap and of the page each needs a permission nobody was present to grant (requests withdrawn), the
+  shell cannot reach intentsly.com through the proxy (curl returned no response), and the URL is not yet in
+  search results. The database row is published and the push went through, so the page should be at the URL
+  above and in the sitemap after the redeploy; please open it once.
 - For the founder: (1) the four blocked drafts need the one-line `kw_in` fix in scripts/blog_gate.py (strip
   one trailing "s", not all), which these tasks may not touch; (2) the 21% reply rate, ~1,000 leads/month and
   2 to 4 meetings/week rows in brain/wiki/proof.md still have status cells that are not exactly `verified`,
