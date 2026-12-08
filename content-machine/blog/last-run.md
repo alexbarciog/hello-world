@@ -42,10 +42,16 @@
 - Queue: 9 `learn` keywords still queued (next: what is a lead in sales, what is a hot lead in sales, what
   is a cold lead in sales); 46 learn published; 57 queued across all sections. No new keywords added
   (threshold is 5).
-- Push: see the commit `learn: publish what-is-a-sales-sequence`.
-- Live check: recorded in the run report (WebFetch of the page and sitemap about four minutes after the
-  push; typed URLs can stop on a permission request in unattended runs, in which case the check is
-  unverified and the database row plus the push are the evidence).
+- Push: 0c4e977..43ab58f to main at 19:28 UTC (the first two push attempts were rejected as non-fast-forward
+  although the remote tip was the local parent; the third, 20 seconds later, went through unchanged).
+- Live check (NOT COMPLETED): four minutes after the push, WebFetch of the page URL and of
+  https://intentsly.com/sitemap.xml stopped on a permission request that nobody was present to answer
+  (typed URLs need approval in this session; only URLs returned by a search can be fetched). A search
+  restricted to intentsly.com did not return the sitemap or the new page. Fetching the homepage and then
+  /learn (both allowed) returned a stored copy of /learn from 2026-12-03, so it says nothing about today.
+  The shell cannot reach intentsly.com (curl returned no response). The database row shows
+  status = published and the push went through, so the page should be live after the redeploy; whether it
+  is live and listed in the sitemap is unverified this run. Alex: open the two URLs once to confirm.
 
 ## For the founder
 - The four blocked solutions drafts need a one-character fix in scripts/blog_gate.py `kw_in` (strip one
