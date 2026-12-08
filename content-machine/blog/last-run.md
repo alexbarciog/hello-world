@@ -42,7 +42,13 @@
 - Queue: 9 `solutions` keywords still queued (next: influencer marketing agency, webflow agency, demand
   generation agency); 44 solutions published, 4 blocked; 58 queued across all sections. No new keywords
   added (threshold is 5).
-- Live check: see the end of this file (filled in after the push).
+- Push: 078d6f9..a5c775b to main at 13:50 UTC.
+- Live check (NOT COMPLETED): four minutes after the push, WebFetch of the page URL and of
+  https://intentsly.com/sitemap.xml both stopped on a permission request that nobody was present to
+  answer (the URLs were typed, not taken from a search result), and the shell cannot reach intentsly.com
+  (curl returned no response). The database row shows status = published, and the push went through, so
+  the page should be live after the redeploy; whether it is live and listed in the sitemap is unverified
+  this run. Alex: open the two URLs above once to confirm.
 
 ## For the founder
 - The four blocked solutions drafts need a one-character fix in scripts/blog_gate.py `kw_in` (strip one
