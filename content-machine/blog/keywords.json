@@ -2442,8 +2442,8 @@
    "intent": "commercial",
    "difficulty": "medium",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "get-clients-for-an-influencer-marketing-agency",
    "monthly_volume": null,
    "who_ranks": "same vendor blogs as the SMMA keyword: ClickUp template page, AgencyAnalytics, Iconosquare, ContentStudio, Influencer Marketing Hub, Agorapulse (checked 2026-11-28)"
   },
