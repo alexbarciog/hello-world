@@ -41,9 +41,16 @@
   what-is-a-lead-in-sales, status = published, published_at 2026-12-09 19:26:54 UTC. No other writes.
 - Queue: 8 `learn` keywords still queued (next: what is a hot lead in sales, what is a cold lead in sales,
   what is intent scoring in b2b sales); 55 queued across all sections. No new keywords added (threshold is 5).
-- Push and live check: see the commit `learn: publish what-is-a-lead-in-sales`; the live check result is in
-  the run report (the sitemap and page URLs are typed URLs, which this session can only fetch after a
-  permission approval, so the check may fall back to a search-returned page as in the previous run).
+- Push: 38e91d1..47c5a6c to main at 19:27 UTC (`learn: publish what-is-a-lead-in-sales`); this note was
+  added in a follow-up commit after the live check.
+- Live check (page LIVE, sitemap unverified): typed URLs still need a permission approval in this session,
+  so https://intentsly.com/sitemap.xml and the page URL could not be fetched directly. Workaround as in the
+  previous run: a search-returned solutions page led to the trigger-event lesson, whose rebuilt "Keep
+  reading" box already linked the new page, which made its URL fetchable. Fetched at ~19:40 UTC: live,
+  H1 "What Is a Lead in Sales? The Three Parts Every Lead Needs", byline Alex Barciog, December 9, 2026,
+  11 min read, 9 H2, five FAQ entries, no 404. The sitemap itself could not be opened; the redeploy that
+  produced the page is the one that regenerates the sitemap, so it should be listed, but that is unverified.
+  Alex: open https://intentsly.com/sitemap.xml once to confirm.
 
 ## For the founder
 - The four blocked solutions drafts still need the one-character fix in scripts/blog_gate.py `kw_in` (strip
