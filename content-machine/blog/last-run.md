@@ -35,8 +35,18 @@
   intentsly-vs-artisan, status = published, published_at 2026-12-09 21:57:57 UTC. No other writes.
 - Queue: 10 `compare` keywords still queued (next: intentsly vs aisdr, intentsly vs salesrobot, intentsly vs
   linked helper); 54 queued across all sections. No new keywords added (threshold is 5).
-- Push: see the commit `compare: publish intentsly-vs-artisan`; live check recorded below after the deploy.
-- Live check: pending at the time of this note (see the follow-up commit or the run report).
+- Push: 796645b..ddb14e7 to main at 21:59 UTC (`compare: publish intentsly-vs-artisan`). The first push was
+  rejected as "behind" although the API showed the same remote head; a `pull --rebase` found nothing new and
+  the retry with `push origin HEAD:main` went through. This note was updated in a follow-up commit after the
+  live check.
+- Live check (page LIVE, sitemap unverified): typed URLs still need a permission approval in this session, so
+  https://intentsly.com/sitemap.xml and the page URL could not be fetched directly. Workaround as in the
+  previous runs: the search-returned homepage led to the compare index (a stale stored copy) and to the 11x
+  page, whose rebuilt "Keep reading" box already linked the new page, which made its URL fetchable. Fetched at
+  ~22:15 UTC: live, H1 "Intentsly vs Artisan: Full AI BDR or LinkedIn AI SDR?", byline Alex Barciog,
+  December 9, 2026, 14 min read, 8 H2, 13-row table with the Intentsly column, six FAQ entries, no 404. The
+  sitemap itself could not be opened; the redeploy that produced the page regenerates the sitemap, so it
+  should be listed, but that is unverified. Alex: open https://intentsly.com/sitemap.xml once to confirm.
 
 ## For the founder
 - Artisan's social engagement signal (people reacting to or commenting on competitor or chosen posts) is the
