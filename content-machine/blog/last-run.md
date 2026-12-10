@@ -43,7 +43,16 @@
 - Marked with blog_cloud.py mark; keyword set to published in blog/keywords.json; log.jsonl appended.
 - Queue: 7 `learn` keywords still queued (next: what is a cold lead in sales), so no keyword refresh was
   needed this run. 48 learn pages published.
-- Live check: see the end of this file (filled in after the push).
+- Live check (19:31 to 19:40 UTC, 4+ minutes after the 19:27 push of 6369b5f): could not be fetched from this
+  session, same as the last run. WebFetch on https://intentsly.com/learn/what-is-a-hot-lead-in-sales and
+  https://intentsly.com/sitemap.xml needs a permission prompt that nobody answered, intentsly.com is not on
+  the shell's allowed-host list, and web search had not indexed the new page yet. The deploy itself is
+  confirmed: GitHub reports the Cloudflare "Workers Builds: hello-world" check for 6369b5f as completed /
+  success, and the database row is status = published, so the page should be live and in the sitemap;
+  verify in a browser.
+- Note: the publish commit 6369b5f was authored as "Alex Barciog <alex@intentsly.com>" by mistake (earlier
+  runs used "Claude <noreply@anthropic.com>"); it was not rewritten. This follow-up commit uses the default
+  identity.
 
 ## For Alex
 - scripts/blog_gate.py kw_in: `w.rstrip("s")` strips both trailing s from "business" and "process", so three
