@@ -48,8 +48,14 @@
 - Marked with blog_cloud.py mark; keyword set to published in blog/keywords.json; log.jsonl appended.
 - Queue: 7 `solutions` keywords still queued (next: how to get clients for a demand generation agency), so no
   keyword refresh was needed this run. 4 blocked.
-- Live check: see the commit after this one or the report; the sitemap and page were fetched ~4 minutes after
-  the push.
+- Live check (13:56 to 14:05 UTC, 4+ minutes after the 13:52 push of 24340fb): could not be fetched from this
+  session. WebFetch on https://intentsly.com/solutions/get-clients-for-a-webflow-agency and
+  https://intentsly.com/sitemap.xml needs a permission prompt that nobody answered, intentsly.com is not on the
+  shell's allowed-host list (403 from the proxy), and web search had not indexed the new page yet. The deploy
+  itself is confirmed: GitHub reports the Cloudflare "Workers Builds: hello-world" check for 24340fb as
+  completed / success, and the database row is status = published, so the page should be live and in the
+  sitemap; verify in a browser. The first push attempt was rejected because the checkout was a detached HEAD
+  (local `main` stale); pushed `HEAD:main` and re-pointed local main.
 
 ## For Alex
 - scripts/blog_gate.py kw_in: `w.rstrip("s")` strips both trailing s from "business" and "process", so three
