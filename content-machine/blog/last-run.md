@@ -1,68 +1,56 @@
-# Last run: 2026-12-10 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
+# Last run: 2026-12-10 (learn task; fired ~19:00 UTC, 21:00 Bucharest)
 
 - Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
-  exposed as a tool in this session, so `git pull origin main` was run (7a6554d, already up to date, on main).
+  exposed as a tool in this session, so `git pull origin main` was run (cb48056, already up to date, on main).
   The lowercase "supabase" connector again reported a proxy tunnel failure at session start; the "Supabase"
-  connector worked. Web search and WebFetch worked; two typed URLs (SparkToro, Business Wire) needed a search
-  first because the permission prompt was not answered, after which the search-returned links fetched normally.
+  connector worked. Web search and WebFetch worked; three typed URLs (the 2007 study PDF mirror, Workato,
+  Gartner) needed a search first because the permission prompt was not answered, after which the
+  search-returned links fetched normally.
 - Drafts in progress: all four existing drafts still carry a `blocked:` line (three solutions drafts blocked by
   the gate's kw_in trailing-"s" handling of "business", one guide blocked on "process"), so none was resumed.
   Unchanged. These need a fix to scripts/blog_gate.py kw_in by Alex; the content task may not edit scripts/.
-- Keyword (PUBLISHED): how to get clients for a webflow agency (solutions, find-customers, landing, commercial,
-  priority 3, difficulty medium). Second page published today across all tasks (cap 7).
-  "How to Get Webflow Agency Clients: Catch the Migration Post"
-  https://intentsly.com/solutions/get-clients-for-a-webflow-agency
-- Research (all opened this run): webflow.com/blog/how-to-get-web-design-clients-fast (5 generic steps, no
-  timeline or script), the Indie Hackers post by Rohan Malhotra (LinkedIn Jobs search for Webflow postings,
-  bump after a week; cold-connecting felt salesy), dev.to "How to start your own Webflow agency" (cold
-  email/DM, No-Code Movers directory), community.webflow.com "first Webflow clients" thread (Instagram/TikTok,
-  paid ads with no leads), 50pros.com "5 ways" (7-touch system, marketplaces, SaaS partner programmes,
-  niche; "7 touches" unsourced), webflow.com/updates/certified-partner-program and
-  webflow.com/certified-partners/apply (Foundations then Certified, active Freelancer or Agency Workspace
-  plan, assessment, three new client sites, up to 20% vs 10% commission for 12 months, Partner Directory
-  listing and client matching). The discourse.webflow.com "free guide" result now redirects to the
-  community ask-answer index. Outside statistics used, each linked in its paragraph: Clutch 2025 small
-  business website report via Business Wire (83% have a site, up from 64% in 2018; 12% launched in the past
-  year; 45% outsourced) and SparkToro's State of Digital Agencies survey (612 respondents; 66% client
-  referrals, ~13% partner referrals; 60% ran outbound, 10% very effective, 34% not effective). Brief at
-  blog/briefs/get-clients-for-a-webflow-agency.md.
-  Angle: six LinkedIn behaviours specific to a Webflow buyer (platform complaints, "moving to Webflow" and
-  "Webflow vs" posts, Webflow job ads, funding/rebrand, new marketing leader, questions under Webflow's and
-  Webflow agencies' posts) with the search string and message for each, a week-one plan with sending caps,
-  a migration-post message template, and an honest "when the Certified Partner directory, referrals and
-  marketplaces beat signals" section with Webflow's own partner terms linked.
+- Keyword (PUBLISHED): what is a hot lead in sales (learn, fundamentals, lesson, informational, priority 3,
+  difficulty high). Third page published today across all tasks (cap 7).
+  "What Is a Hot Lead in Sales? Four Signs and the Hour Rule"
+  https://intentsly.com/learn/what-is-a-hot-lead-in-sales
+- Research (all opened this run): HubSpot "hot lead" (updated 8 Oct 2025), monday.com "hot leads", Cognism
+  "hot lead" (updated 5 Oct 2026), Copper (19 Jul 2022), ZoomInfo Pipeline (updated 7 Jul 2026), CallRail
+  (30 Apr 2025), WordStream (7 Apr 2025); Clay's glossary has no hot-lead entry. Primary sources for every
+  outside number, each linked in its paragraph: the InsideSales.com/MIT Lead Response Management Study deck
+  (Oct 2007; six companies, 15,000+ leads, 100,000+ dials; contact odds 100 times lower at 30 min than at 5,
+  qualification odds 21 times lower) and Workato's March 2026 audit (114 B2B companies; none called within
+  5 min, 42% within the hour, nearly 1 in 5 never emailed, personalised email averaged 11 h 54 min). The
+  Gartner B2B buying journey page no longer shows its figures, so none were used. Brief at
+  blog/briefs/what-is-a-hot-lead-in-sales.md.
+  Angle: the lead sets the temperature by asking for a next step in their own words (scores and page visits
+  make a lead warm, not hot); a four-sign table where sign 1 cannot be skipped; hot vs warm vs SQL table; the
+  public LinkedIn buying question as a hot lead with no owner yet; the 2007 and 2026 numbers with their
+  limits; the 20 to 40% conversion range flagged as unsourced on monday.com and ZoomInfo; a four-step
+  first-hour reply with a message card.
   Intentsly facts used: 14 qualified demos in 14 days, zero manual outreach, 4x reply rate, most leads from
-  real-time signals (story); ~1,000 leads a month per agent and 2 to 4 meetings a week (attributed, Oct 2026);
-  Mike Ruiz quote; 2 accounts, 30/30 a day, 15 recommended; four languages; LinkedIn only; AI SDR sends
-  LinkedIn messages only; job-ad signal stated as not monitored; /try-ai with no account. No price.
-- Gate: first run failed on two points (opening paragraph 102 words; title too close to the recruitment
-  agency page by the similarity check). Title changed to "How to Get Webflow Agency Clients: Catch the
-  Migration Post" (max similarity 0.644) and the opening cut to under 90 words. Passed on the third run, no
-  warnings: 2,722 words by the gate's count (tables inflate it), 7 H2, 5 FAQ, 13 internal links, 5 external
-  links. blog_cloud.py sql printed "ready": true.
-- Database: one upsert, the generated blog/out/get-clients-for-a-webflow-agency.sql (22,431 bytes, md5
-  dea4558296862d242230095d68cc0b19), run unchanged through the Supabase connector. Returned slug
-  get-clients-for-a-webflow-agency, status = published, published_at 2026-12-10 13:51:13 UTC. Verified with a
-  read-only select: stored content_md has the same length (17,699 chars) and md5
-  (fa2b224329c9b6434bbc21e63e5f5788) as the content in the SQL file; published_today = 2.
+  real-time signals (story, framed as "those founders were warm when we found them; the demo booking was
+  the moment they turned hot"); keyword-post monitoring and ICP scoring (product.md); 12 signals worth
+  chasing and 8 to ignore (playbook). No price.
+- Gate: first run failed on three points (meta_description 169 chars; opening 101 words; banned phrase "take
+  your"). Fixed; a second run failed only on the opening (94 words); passed on the third run with no
+  warnings: 2,490 words by the gate's count (tables and the stats strip inflate it; comparable to the last
+  four lessons at 2,024 to 2,450), 8 H2, 6 FAQ, 11 internal links, 4 external links. blog_cloud.py sql
+  printed "ready": true (regenerated once after a one-sentence truth-pass edit to the story paragraph; final
+  SQL 20,342 bytes, md5 4722221e2818bd90c83bf9bc345f74b2).
+- Database: one upsert, the generated blog/out/what-is-a-hot-lead-in-sales.sql, run unchanged through the
+  Supabase connector. Returned slug what-is-a-hot-lead-in-sales, status = published, published_at
+  2026-12-10 19:27:18 UTC.
 - Marked with blog_cloud.py mark; keyword set to published in blog/keywords.json; log.jsonl appended.
-- Queue: 7 `solutions` keywords still queued (next: how to get clients for a demand generation agency), so no
-  keyword refresh was needed this run. 4 blocked.
-- Live check (13:56 to 14:05 UTC, 4+ minutes after the 13:52 push of 24340fb): could not be fetched from this
-  session. WebFetch on https://intentsly.com/solutions/get-clients-for-a-webflow-agency and
-  https://intentsly.com/sitemap.xml needs a permission prompt that nobody answered, intentsly.com is not on the
-  shell's allowed-host list (403 from the proxy), and web search had not indexed the new page yet. The deploy
-  itself is confirmed: GitHub reports the Cloudflare "Workers Builds: hello-world" check for 24340fb as
-  completed / success, and the database row is status = published, so the page should be live and in the
-  sitemap; verify in a browser. The first push attempt was rejected because the checkout was a detached HEAD
-  (local `main` stale); pushed `HEAD:main` and re-pointed local main.
+- Queue: 7 `learn` keywords still queued (next: what is a cold lead in sales), so no keyword refresh was
+  needed this run. 48 learn pages published.
+- Live check: see the end of this file (filled in after the push).
 
 ## For Alex
 - scripts/blog_gate.py kw_in: `w.rstrip("s")` strips both trailing s from "business" and "process", so three
   solutions drafts (bookkeeping, AI consulting, executive coaching) and one guide (outbound sales process) can
   never pass. A one-character fix (strip one "s") would release four finished drafts.
-- A Webflow-agency customer story or any agency customer's numbers (signals found per week, replies, first
-  booked call) would let these /solutions pages replace the "we are not a Webflow agency" paragraph with a
-  real one. Until then every agency page reuses the 14-demos story.
-- Confirm whether keyword-post monitoring can be set to platform terms like "Webflow" and "migrate" in
-  practice; the page says it can because product.md lists "keyword posts (pain points, tools, topics)".
+- A real hot-lead number would make this lesson and the lead-response-time lesson first-hand: median time
+  from a lead's demo request (or a public buying post) to the first reply across Intentsly accounts, and the
+  share of AI SDR conversations that end in a booked meeting. Both would go in proof.md as verified rows.
+- The 14-demos story still lacks the details only you know (the first reply, what you turned off). One
+  paragraph in brain/stories/ would let the fundamentals lessons stop reusing the same four sentences.
