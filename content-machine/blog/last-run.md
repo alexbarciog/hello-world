@@ -38,7 +38,16 @@
   executed; the stored row matches the generated file. Only one write was made.
 - Marked published (blog_cloud.py mark); draft moved to blog/published/.
 - Queue: 6 learn keywords still queued (next: what is sales velocity), so no new keywords were added.
-- Live check: see the bottom of this file (filled in after the push).
+- Push: the first `git push origin main` was rejected as non-fast-forward because the local checkout was in
+  detached HEAD with a stale local `main` branch (cb48056); pushing HEAD explicitly after `git fetch --unshallow`
+  succeeded. Remote main = 53f98ca, confirmed through the GitHub API. Local main was reset to match.
+- Live check (about 5 minutes after the push, 19:28 to 19:40 UTC): NOT VERIFIED. WebFetch of the page URL
+  needed a permission approval that nobody was present to give; the URL has not appeared in any search
+  result yet; the shell cannot reach intentsly.com (proxy 403); /learn came back as a stored copy from 3 Dec.
+  The GitHub commit status for 53f98ca was still "pending" with no statuses and no deployments or workflow
+  runs attached, so the redeploy could not be confirmed from here either. The database row is published,
+  so the page should appear at https://intentsly.com/learn/what-is-a-cold-lead-in-sales and in the sitemap
+  once the deploy finishes. Please confirm by opening the URL.
 - For Alex: (1) the kw_in trailing-"s" fix in scripts/blog_gate.py so the three blocked solutions drafts and
   the blocked guide can be resumed; (2) one first-hand number on cold vs signal-based reply rates from the
   Intentsly database (e.g. reply rate on messages sent with no signal vs with one) would give the lead
