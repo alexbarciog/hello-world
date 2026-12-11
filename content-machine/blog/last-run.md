@@ -1,65 +1,60 @@
-# Last run: 2026-12-10 (learn task; fired ~19:00 UTC, 21:00 Bucharest)
+# Last run: 2026-12-11 (guides task; fired ~08:10 UTC, 10:10 Bucharest)
 
 - Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
-  exposed as a tool in this session, so `git pull origin main` was run (cb48056, already up to date, on main).
+  exposed as a tool in this session, so `git pull origin main` was run (9131166, already up to date, on main).
   The lowercase "supabase" connector again reported a proxy tunnel failure at session start; the "Supabase"
-  connector worked. Web search and WebFetch worked; three typed URLs (the 2007 study PDF mirror, Workato,
-  Gartner) needed a search first because the permission prompt was not answered, after which the
-  search-returned links fetched normally.
+  connector worked. Web search and WebFetch worked. LinkedIn's own help pages (answer/46662,
+  billing/a550555) refused the fetch (robots), so LinkedIn limits are reported second-hand with dates.
 - Drafts in progress: all four existing drafts still carry a `blocked:` line (three solutions drafts blocked by
   the gate's kw_in trailing-"s" handling of "business", one guide blocked on "process"), so none was resumed.
-  Unchanged. These need a fix to scripts/blog_gate.py kw_in by Alex; the content task may not edit scripts/.
-- Keyword (PUBLISHED): what is a hot lead in sales (learn, fundamentals, lesson, informational, priority 3,
-  difficulty high). Third page published today across all tasks (cap 7).
-  "What Is a Hot Lead in Sales? Four Signs and the Hour Rule"
-  https://intentsly.com/learn/what-is-a-hot-lead-in-sales
-- Research (all opened this run): HubSpot "hot lead" (updated 8 Oct 2025), monday.com "hot leads", Cognism
-  "hot lead" (updated 5 Oct 2026), Copper (19 Jul 2022), ZoomInfo Pipeline (updated 7 Jul 2026), CallRail
-  (30 Apr 2025), WordStream (7 Apr 2025); Clay's glossary has no hot-lead entry. Primary sources for every
-  outside number, each linked in its paragraph: the InsideSales.com/MIT Lead Response Management Study deck
-  (Oct 2007; six companies, 15,000+ leads, 100,000+ dials; contact odds 100 times lower at 30 min than at 5,
-  qualification odds 21 times lower) and Workato's March 2026 audit (114 B2B companies; none called within
-  5 min, 42% within the hour, nearly 1 in 5 never emailed, personalised email averaged 11 h 54 min). The
-  Gartner B2B buying journey page no longer shows its figures, so none were used. Brief at
-  blog/briefs/what-is-a-hot-lead-in-sales.md.
-  Angle: the lead sets the temperature by asking for a next step in their own words (scores and page visits
-  make a lead warm, not hot); a four-sign table where sign 1 cannot be skipped; hot vs warm vs SQL table; the
-  public LinkedIn buying question as a hot lead with no owner yet; the 2007 and 2026 numbers with their
-  limits; the 20 to 40% conversion range flagged as unsourced on monday.com and ZoomInfo; a four-step
-  first-hour reply with a message card.
-  Intentsly facts used: 14 qualified demos in 14 days, zero manual outreach, 4x reply rate, most leads from
-  real-time signals (story, framed as "those founders were warm when we found them; the demo booking was
-  the moment they turned hot"); keyword-post monitoring and ICP scoring (product.md); 12 signals worth
-  chasing and 8 to ignore (playbook). No price.
-- Gate: first run failed on three points (meta_description 169 chars; opening 101 words; banned phrase "take
-  your"). Fixed; a second run failed only on the opening (94 words); passed on the third run with no
-  warnings: 2,490 words by the gate's count (tables and the stats strip inflate it; comparable to the last
-  four lessons at 2,024 to 2,450), 8 H2, 6 FAQ, 11 internal links, 4 external links. blog_cloud.py sql
-  printed "ready": true (regenerated once after a one-sentence truth-pass edit to the story paragraph; final
-  SQL 20,342 bytes, md5 4722221e2818bd90c83bf9bc345f74b2).
-- Database: one upsert, the generated blog/out/what-is-a-hot-lead-in-sales.sql, run unchanged through the
-  Supabase connector. Returned slug what-is-a-hot-lead-in-sales, status = published, published_at
-  2026-12-10 19:27:18 UTC.
+  Unchanged. They need a one-character fix to scripts/blog_gate.py kw_in by Alex; this task may not edit scripts/.
+- Keyword (PUBLISHED): how to write a linkedin connection request that gets accepted (guides, outbound, guide,
+  commercial, priority 2, difficulty medium). First page published today across all tasks (cap 7).
+  "How to Write a LinkedIn Connection Request That Gets Accepted"
+  https://intentsly.com/guides/write-linkedin-connection-request-that-gets-accepted
+- Research (all opened this run): ranking pages SalesRobot (30 Sep 2026), LeadHQ (15 Aug 2026), SuperLinkin
+  (8 Mar 2026), Blueberry Media (updated Dec 2026), Elvatix (updated 31 Aug 2026), Alex Berman (22 Aug 2026):
+  all give unsourced acceptance figures and disagree on the note limit (200 vs 300). Data sources linked in the
+  page: Belkins' 2026 study (11.5M requests via Expandi in 2025: note 25.3% accepted / 8.2% reply, blank
+  27.6% / 5.3%), HeyReach benchmark (96,051 campaigns, median 20.75%, weak <13%, strong >32%), Expandi
+  benchmarks (13.2M requests, 13,302 accounts, May 2025 to Apr 2026, 28.5% average, C-level 29.4%), LeadLoft
+  test (Jul 2023, 200 vs 200 YC founders, generic note 19% vs blank 36%), La Growth Machine test (9,000
+  marketing leads: blank 31%, sales note 29%, vague note 32%; calls 3.77% / 6.62% / 5.1%), Hublead character
+  limits (LinkedIn help checked 19 Sep 2026: 200 chars, 3 notes a month free), lemlist help (10 Nov 2026:
+  ~100 a week, 3 notes a month free, withdraw after 7 to 14 days). Brief at
+  blog/briefs/write-linkedin-connection-request-that-gets-accepted.md.
+  Angle: the large datasets show a note barely moves acceptance and mainly moves replies, so the page gives a
+  note-or-blank decision rule, a four-line note with a per-line budget under 200 characters, a plan for the
+  free account's three notes a month, the pace we run (15 a day, 30 max), a worked example for a labelled
+  hypothetical company (Northwind Payroll) and a pending-request withdrawal routine.
+- Intentsly facts used: 15 recommended / 30 max connection requests per account per day (proof.md verified);
+  14 qualified demos in 14 days, zero manual outreach, most leads from real-time signals (story); /try-ai shows
+  matching buyers without an account (product.md). No price. The 21% reply-rate row was drafted in and removed:
+  the gate only accepts rows whose status cell is exactly "verified", and that row's cell reads "verified: say
+  ...", so its number counts as unsourced.
+- Gate: first run failed on two points (meta_description 162 chars; five Belkins/HeyReach figures repeated in the
+  summary box and FAQ without a link in the same paragraph, plus a "40%" inside the example pitch and the 21%
+  row above). Fixed; passed on the second run with no warnings: 2,967 words by the gate's count (tables, the
+  stats strip and the limits table inflate it), 10 H2, 6 FAQ, 8 internal links, 7 external links.
+  blog_cloud.py sql printed "ready": true (final SQL 25,123 bytes, md5 7714e64e6edf1e5aa9e0dfa3d455670f).
+- Database: one upsert, the generated blog/out/write-linkedin-connection-request-that-gets-accepted.sql, run
+  unchanged through the Supabase connector. Returned slug write-linkedin-connection-request-that-gets-accepted,
+  status = published, published_at 2026-12-11 08:28:06 UTC.
 - Marked with blog_cloud.py mark; keyword set to published in blog/keywords.json; log.jsonl appended.
-- Queue: 7 `learn` keywords still queued (next: what is a cold lead in sales), so no keyword refresh was
-  needed this run. 48 learn pages published.
-- Live check (19:31 to 19:40 UTC, 4+ minutes after the 19:27 push of 6369b5f): could not be fetched from this
-  session, same as the last run. WebFetch on https://intentsly.com/learn/what-is-a-hot-lead-in-sales and
-  https://intentsly.com/sitemap.xml needs a permission prompt that nobody answered, intentsly.com is not on
-  the shell's allowed-host list, and web search had not indexed the new page yet. The deploy itself is
-  confirmed: GitHub reports the Cloudflare "Workers Builds: hello-world" check for 6369b5f as completed /
-  success, and the database row is status = published, so the page should be live and in the sitemap;
-  verify in a browser.
-- Note: the publish commit 6369b5f was authored as "Alex Barciog <alex@intentsly.com>" by mistake (earlier
-  runs used "Claude <noreply@anthropic.com>"); it was not rewritten. This follow-up commit uses the default
-  identity.
+- Queue: 11 `guides` keywords still queued (next: how to find companies using a competitor's product), so no
+  keyword refresh was needed. 18 guides published.
+- Live check: see the section below, filled in after the push.
 
 ## For Alex
 - scripts/blog_gate.py kw_in: `w.rstrip("s")` strips both trailing s from "business" and "process", so three
   solutions drafts (bookkeeping, AI consulting, executive coaching) and one guide (outbound sales process) can
   never pass. A one-character fix (strip one "s") would release four finished drafts.
-- A real hot-lead number would make this lesson and the lead-response-time lesson first-hand: median time
-  from a lead's demo request (or a public buying post) to the first reply across Intentsly accounts, and the
-  share of AI SDR conversations that end in a booked meeting. Both would go in proof.md as verified rows.
+- proof.md rows whose status reads "verified: say ..." (1,000 leads a month per agent, 21% reply rate, 2 to 4
+  meetings a week) are invisible to the gate because scripts/gate.py matches the cell exactly against
+  "verified". Either move the phrasing instruction into the Claim column and set the status cell to "verified",
+  or accept that those numbers cannot appear in pages.
+- A first-hand connection-request number would make this guide stand out from every ranking page: across
+  Intentsly accounts, the share of connection requests accepted with a note versus without, and the share of
+  accepted connections that reply. Both would go in proof.md as verified rows.
 - The 14-demos story still lacks the details only you know (the first reply, what you turned off). One
-  paragraph in brain/stories/ would let the fundamentals lessons stop reusing the same four sentences.
+  paragraph in brain/stories/ would let the guides stop reusing the same four sentences.

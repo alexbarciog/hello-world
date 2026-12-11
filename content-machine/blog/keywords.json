@@ -1281,8 +1281,8 @@
    "intent": "commercial",
    "difficulty": "medium",
    "priority": 2,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "write-linkedin-connection-request-that-gets-accepted",
    "monthly_volume": null
   },
   {
