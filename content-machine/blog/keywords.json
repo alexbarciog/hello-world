@@ -2481,8 +2481,8 @@
    "intent": "commercial",
    "difficulty": "medium",
    "priority": 3,
-   "status": "queued",
-   "slug": null,
+   "status": "published",
+   "slug": "get-clients-for-a-demand-generation-agency",
    "monthly_volume": null,
    "who_ranks": "generic digital-marketing-agency posts: Belkins, AgencyAnalytics, LocaliQ, ClickUp, DesignRush, WordStream, Vendasta, SocialPilot; none specific to demand gen (checked 2026-11-28)"
   },
