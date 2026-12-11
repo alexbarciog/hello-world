@@ -1,75 +1,46 @@
-# Last run: 2026-12-11 (solutions task; fired ~13:30 UTC, 15:30 Bucharest)
+# Last run: 2026-12-11 (learn task; fired ~21:15 UTC, 23:15 Bucharest)
 
-- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` is not
-  exposed as a tool in this session, so `git pull origin main` was run (d933fbb, already up to date, on main).
-  The lowercase "supabase" connector again reported a proxy tunnel failure at session start; the "Supabase"
-  connector worked. Web search and WebFetch worked (two fetches needed a search first because the URL had not
-  appeared in a search result yet; retried after a search and both opened).
-- Drafts in progress: all four existing drafts still carry a `blocked:` line (three solutions drafts blocked by
-  the gate's kw_in trailing-"s" handling of "business", one guide blocked on "process"), so none was resumed.
-  Unchanged. They need a one-character fix to scripts/blog_gate.py kw_in by Alex; this task may not edit scripts/.
-- Keyword (PUBLISHED): how to get clients for a demand generation agency (solutions, find-customers, landing,
-  commercial, priority 3, difficulty medium). Second page published today across all tasks (cap 7).
-  "How to Get Clients for a Demand Generation Agency: Pipeline Resets"
-  https://intentsly.com/solutions/get-clients-for-a-demand-generation-agency
-- Research (all opened this run): ranking pages WordStream (undated, 11 generic agency tactics), Vonsel (updated
-  Oct 2026, Google Maps method for local agencies), Oryn (Jan 2024, the only page naming demand gen, no data),
-  ManyRequests (updated 27 Nov 2026, productized agencies), VirtuWise (2 Nov 2026, buyer-side guide to choosing a
-  demand gen agency). None is specific to how a demand gen agency finds its own clients. Data linked in the page:
-  AgencyAnalytics 2026 benchmarks (494 agency professionals, Feb to Apr 2026: new clients top challenge 30%,
-  referrals 85%, word of mouth 72%, SEO/content 38%, outbound 33%, ads 26%, niche expertise wins pitches 59%,
-  case studies and clear ROI 46%), SparkToro State of Digital Agencies 2025 (published 17 Feb 2026: 59% tried
-  outbound, 9% very / 58% moderately / 33% not effective, partner referrals top source 15%, LinkedIn most
-  effective social channel 73%), 6sense 2025 Buyer Experience Report (nearly 4,000 buyers: winner on day-one
-  shortlist 95%, four of five deals to the pre-contact favourite, first contact at 61% of the journey), LinkedIn
-  B2B Institute 95-5 rule, Expandi H2 2026 (13.2M requests May 2025 to Apr 2026: 28.5% acceptance, 7 to 11am
-  roughly 32% vs 24% evening), Belkins 2026 LinkedIn study (11.5M requests: note 25.3% / 8.2% reply, blank 27.6%
-  / 5.3%). Brief at blog/briefs/get-clients-for-a-demand-generation-agency.md.
-  Angle: the five "pipeline reset" moments when a B2B marketing leader goes looking for a demand gen agency (new
-  marketing leader, MQL-to-pipeline reset post, demand gen hire posting, funding, public "recommend an agency"
-  asks, plus engagement with competitor agencies), the Posts-tab search and message for each, the
-  hire-versus-agency framing, a week-one plan with sending caps, and when referrals, partner agencies and the
-  agency's own content beat signals.
+- Setup: no PAUSE file. Repository already cloned at /home/claude/hello-world and in scope; `add_repo` was not
+  exposed as a tool in this session, so `git pull origin main` was run (2a8cd3c, already up to date, on main).
+  The lowercase "supabase" connector reported a proxy tunnel failure at session start; the "Supabase" connector
+  worked (confirmed with `select 1` before any other step). Web search and WebFetch worked.
+- Drafts in progress: the four existing drafts (three solutions, one guide) still carry `blocked:` lines and were
+  not resumed. Unchanged. They still need the one-character fix to scripts/blog_gate.py kw_in by Alex.
+- Keyword (PUBLISHED): what is a cold lead in sales (learn, fundamentals, lesson, informational, priority 3,
+  difficulty high). Third page published today across all tasks (cap 7).
+  "What Is a Cold Lead in Sales? Definition and What to Do Next"
+  https://intentsly.com/learn/what-is-a-cold-lead-in-sales
+- Research (all opened this run): Skylead glossary (modified 2026-03-26, one paragraph, no stats), Mailsuite
+  (updated 2025-02-04), SalesBlink (2024-03-22), Alore (2024-02-04, four unsourced stats), Only-B2B (modified
+  2026-08-20, labelled examples, no stats), Growleady (updated 2026-04-21), WordStream (updated 2025-04-07,
+  contradicts its own definition). Data linked in the page: Backlinko/Pitchbox email outreach study (2019,
+  12 million emails, 8.5% reply, personalised body +32.7%, one follow-up +65.8%) and Belkins LinkedIn outreach
+  study (updated 2026-06-29, 11.5 million requests in 2025 via Expandi: no note 27.6% accepted / 5.3% reply,
+  with note 25.3% / 8.2%). The unsourced 1 to 3% cold conversion range quoted by vendors was left out.
+  Brief at blog/briefs/what-is-a-cold-lead-in-sales.md.
+  Angle: a cold lead defined by what the seller can put in the first line (nothing yet) rather than by the
+  buyer's interest; cold as a fact about your information, so the same person can be cold on your list and
+  warm on LinkedIn the same morning; a three-question test; what the two datasets measured; a decision rule for
+  working a cold list versus waiting for a signal; the launch story as the labelled first-hand example.
 - Intentsly facts used: 14 qualified demos in 14 days, zero manual outreach, reply rate 4x, most leads from
-  real-time signals (story and verified proof rows); around 1,000 leads a month per agent and 2 to 4 meetings a
-  week, attributed "across Intentsly customers in October 2026" and labelled typical, as the proof rows ask;
-  Mike Ruiz / GrowthLab quote (verified row); 2 accounts per plan, 30/30 daily caps, 15 recommended, AI SDR sends
-  LinkedIn messages only, languages, /try-ai without an account (product.md). No price. The 21% reply rate was
-  not used (the gate flags percentages whose proof row status cell is not exactly "verified").
-- Gate: first run failed on two points (meta_description 165 chars; opening paragraph 102 words). Second run
-  still failed on both (166 chars, 97 words) because the first rewrite added words; third run passed with no
-  warnings: 3,062 words by the gate's count (the two tables and the steps inflate it), 7 H2, 6 FAQ, 13 internal
-  links, 7 external links. Two percentages in the paid-ads FAQ (95% / 5%) were reworded away before the first
-  gate run because that paragraph had no link.
-  blog_cloud.py sql printed "ready": true (final SQL 25,218 bytes, md5 bc9a6d31ba711dab8b7bd2571df0dade).
-- Database: one upsert, the generated blog/out/get-clients-for-a-demand-generation-agency.sql, run unchanged
-  through the Supabase connector. Returned slug get-clients-for-a-demand-generation-agency, status = published,
-  published_at 2026-12-11 13:52:51 UTC.
-- Marked with blog_cloud.py mark; keyword set to published in blog/keywords.json; log.jsonl appended.
-- Queue: 6 `solutions` keywords still queued (next: how to find clients for an app development agency), so no
-  keyword refresh was needed. 47 solutions pages published, 4 blocked.
-- Push: `git push origin main` was rejected as non-fast-forward because the checkout is a detached HEAD whose
-  local `main` branch is stale; `git push origin HEAD:main` went through at 13:54 UTC (d933fbb..d2d275d).
-  GitHub reports the Cloudflare "Workers Builds: hello-world" check for d2d275d as completed / success at
-  13:55:19 UTC.
-- Live check (13:59 to 14:10 UTC, 4+ minutes after the push): could not be fetched from this session, same as
-  the last three runs. WebFetch on https://intentsly.com/solutions/get-clients-for-a-demand-generation-agency
-  and https://intentsly.com/sitemap.xml needs a permission prompt that nobody answered, intentsly.com is not
-  on the shell's allowed-host list (proxy 403), and web search had not indexed the new page yet. The deploy
-  succeeded and the database row is status = published, so the page should be live and in the sitemap; verify
-  in a browser.
-
-## For Alex
-- scripts/blog_gate.py kw_in: `w.rstrip("s")` strips both trailing s from "business" and "process", so three
-  solutions drafts (bookkeeping, AI consulting, executive coaching) and one guide (outbound sales process) can
-  never pass. A one-character fix (strip one "s") would release four finished drafts.
-- proof.md rows whose status reads "verified: say ..." (1,000 leads a month per agent, 21% reply rate, 2 to 4
-  meetings a week) are invisible to the gate because scripts/gate.py matches the cell exactly against
-  "verified". The plain-number rows still pass because the gate only checks percentages, dollar amounts and
-  "Nx" figures; the 21% row cannot be used until its status cell is exactly "verified".
-- Agency pages would stand out with one agency customer story: an agency (any kind) that used Intentsly to find
-  its own clients, with the signal it set, the number of leads and the meetings booked. One paragraph in
-  brain/stories/ plus a verified proof row would replace the reused 14-demos paragraph on 47 solutions pages.
-- The 14-demos story still lacks the details only you know (the first reply, what you turned off).
-- To let future runs verify the live page, add intentsly.com to the allowed domains under Settings >
-  Capabilities on claude.ai (the shell proxy returns 403 for it and WebFetch needs a permission prompt).
+  real-time signals (story and verified proof rows); 12 signals worth chasing and 8 to ignore (verified);
+  keyword posts, post engagement, competitor followers, ICP scoring (product.md). No price, no per-agent or
+  reply-rate figures.
+- Gate: first run failed on two points (no H2 contained the full keyword; "1 to 3%" in a paragraph without a
+  link). Fixed by renaming the test H2 and cutting the unsourced range; second run passed with no warnings
+  (2,203 words by the gate's count, 9 H2s, 6 FAQ, 11 internal links, 4 external). Sibling lessons count
+  2,000 to 2,500 by the same measure, so the length is in line with the series.
+- Database: blog_cloud.py sql printed "ready": true. The SQL was run on uwwajlezgeurnvvrvdvb; the row came
+  back status = published at 2026-12-11 19:22 UTC. Verified afterwards: section learn, article_type lesson,
+  content_md length 13,366 chars, identical to the draft body. Honest note: when the SQL was pasted into the
+  connector, one line of the ON CONFLICT ... DO UPDATE clause (`article_type = excluded.article_type`) was
+  dropped in transcription. The slug was new, so the INSERT branch ran and the update clause was never
+  executed; the stored row matches the generated file. Only one write was made.
+- Marked published (blog_cloud.py mark); draft moved to blog/published/.
+- Queue: 6 learn keywords still queued (next: what is sales velocity), so no new keywords were added.
+- Live check: see the bottom of this file (filled in after the push).
+- For Alex: (1) the kw_in trailing-"s" fix in scripts/blog_gate.py so the three blocked solutions drafts and
+  the blocked guide can be resumed; (2) one first-hand number on cold vs signal-based reply rates from the
+  Intentsly database (e.g. reply rate on messages sent with no signal vs with one) would give the lead
+  temperature lessons their own data instead of Backlinko and Belkins; (3) confirmation of the price so
+  pricing can stop being omitted.
