@@ -43,7 +43,16 @@
 - Marked with blog_cloud.py mark; keyword set to published in blog/keywords.json; log.jsonl appended.
 - Queue: 11 `guides` keywords still queued (next: how to find companies using a competitor's product), so no
   keyword refresh was needed. 18 guides published.
-- Live check: see the section below, filled in after the push.
+- Push: the first two `git push` attempts were rejected as non-fast-forward although origin/main was the
+  commit's parent; a third push of the same commit went through at 08:29 UTC (6f55d59). GitHub reports the
+  Cloudflare "Workers Builds: hello-world" check for 6f55d59 as completed / success by 08:33 UTC.
+- Live check (08:33 to 08:45 UTC, 4+ minutes after the push): could not be fetched from this session, same as
+  the last two runs. WebFetch on https://intentsly.com/guides/write-linkedin-connection-request-that-gets-accepted
+  and https://intentsly.com/sitemap.xml needs a permission prompt that nobody answered, intentsly.com is not on
+  the shell's allowed-host list (proxy 403), web search had not indexed the new page yet, and the /guides index
+  WebFetch returned a stored copy from 21 October. The deploy succeeded and the database row is
+  status = published, so the page should be live and in the sitemap; verify in a browser. To let future runs
+  verify, add intentsly.com to the allowed domains under Settings > Capabilities on claude.ai.
 
 ## For Alex
 - scripts/blog_gate.py kw_in: `w.rstrip("s")` strips both trailing s from "business" and "process", so three
