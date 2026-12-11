@@ -48,7 +48,16 @@
 - Marked with blog_cloud.py mark; keyword set to published in blog/keywords.json; log.jsonl appended.
 - Queue: 6 `solutions` keywords still queued (next: how to find clients for an app development agency), so no
   keyword refresh was needed. 47 solutions pages published, 4 blocked.
-- Push and live check: see the end of this file (filled in after the push).
+- Push: `git push origin main` was rejected as non-fast-forward because the checkout is a detached HEAD whose
+  local `main` branch is stale; `git push origin HEAD:main` went through at 13:54 UTC (d933fbb..d2d275d).
+  GitHub reports the Cloudflare "Workers Builds: hello-world" check for d2d275d as completed / success at
+  13:55:19 UTC.
+- Live check (13:59 to 14:10 UTC, 4+ minutes after the push): could not be fetched from this session, same as
+  the last three runs. WebFetch on https://intentsly.com/solutions/get-clients-for-a-demand-generation-agency
+  and https://intentsly.com/sitemap.xml needs a permission prompt that nobody answered, intentsly.com is not
+  on the shell's allowed-host list (proxy 403), and web search had not indexed the new page yet. The deploy
+  succeeded and the database row is status = published, so the page should be live and in the sitemap; verify
+  in a browser.
 
 ## For Alex
 - scripts/blog_gate.py kw_in: `w.rstrip("s")` strips both trailing s from "business" and "process", so three
